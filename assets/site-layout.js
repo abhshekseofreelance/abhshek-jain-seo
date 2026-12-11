@@ -6,8 +6,8 @@
     siteName: "Abhishek Jain",
     tagline: "SEO & AI Search Consultant",
 
-    logoHeaderSrc: "/images/logo-header.webp",
-    logoFooterSrc: "/images/logo-footer.webp",
+    logoHeaderSrc: "/images/logo-header.png",
+    logoFooterSrc: "/images/logo-footer.png",
     favicon: "/images/favicon.png",
 
     phone: "+91 98737 76693",
