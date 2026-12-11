@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Automatic Site Sync Builder (Final Release)
+ * Automatic Site Sync Builder (Final Release v2)
  * Scans HTML files in the repository and automatically regenerates:
  *  1. sitemap.xml (every public page & /blog/<slug> article)
- *  2. blog.html   (blog hub cards & category filters from /blog/*.html)
+ *  2. blog.html   (blog hub cards, category filters & rich JSON-LD @graph schema)
  *  3. .htaccess   (HTTPS force, clean URLs & 301 redirects for Apache/cPanel)
  *
  * Runs automatically during every Vercel deploy (via vercel.json)
@@ -15,6 +15,7 @@ const path = require("path");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 const SITE_URL = process.env.SITE_URL || "https://abhishek-jain-seo.vercel.app";
+const SITE_NAME = "Abhishek Jain SEO";
 const GSC_TOKEN = "gb8zI1pXaGFLtMHu4K84HN53Yynrc1VwxJXQn6mF-Ic";
 
 const EXCLUDED_PREFIXES = ["_"];
@@ -116,6 +117,7 @@ function generateBlogHub(htmlFiles) {
       return {
         slug,
         route: `/blog/${slug}`,
+        url: `${SITE_URL}/blog/${slug}`,
         ...meta
       };
     });
@@ -141,34 +143,75 @@ function generateBlogHub(htmlFiles) {
           <a href="/contact" class="card-link">Request Free Audit &rarr;</a>
         </article>`;
 
+  const blogGraph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: SITE_NAME,
+        alternateName: ["Abhishek Jain", "Abhishek Jain SEO Consultant"],
+        url: `${SITE_URL}/`,
+        inLanguage: "en-IN"
+      },
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#person`,
+        name: "Abhishek Jain",
+        url: `${SITE_URL}/`,
+        image: `${SITE_URL}/images/logo.png`,
+        jobTitle: "Freelance SEO & AI Search (AEO/GEO) Consultant",
+        sameAs: ["https://www.linkedin.com/in/abhishek-jain-seo/"]
+      },
+      {
+        "@type": "Blog",
+        "@id": `${SITE_URL}/blog#blog`,
+        name: `${SITE_NAME} Blog`,
+        description: "Practical SEO, Local Search, Technical Indexing, and AI Search (AEO/GEO) guides by Delhi SEO consultant Abhishek Jain.",
+        url: `${SITE_URL}/blog`,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        author: { "@id": `${SITE_URL}/#person` },
+        inLanguage: "en-IN",
+        blogPost: posts.map((p) => ({
+          "@type": "BlogPosting",
+          headline: p.title,
+          description: p.description,
+          url: p.url,
+          author: { "@id": `${SITE_URL}/#person` }
+        }))
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` }
+        ]
+      }
+    ]
+  };
+
   const blogHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta name="google-site-verification" content="${GSC_TOKEN}" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SEO Blog &amp; Local Search Guides | Abhishek Jain</title>
+  <title>SEO Blog &amp; Local Search Guides | Abhishek Jain SEO</title>
   <meta name="description" content="Practical SEO, Local Search, Technical Indexing, and AI Search (AEO/GEO) guides by Delhi SEO consultant Abhishek Jain." />
   <link rel="canonical" href="${SITE_URL}/blog" />
-  <meta property="og:title" content="SEO Blog &amp; Local Search Guides | Abhishek Jain" />
-  <meta property="og:description" content="Practical SEO, Local Search, Technical Indexing, and AI Search (AEO/GEO) guides by Abhishek Jain." />
+  <meta property="og:site_name" content="${SITE_NAME}" />
+  <meta property="og:title" content="SEO Blog &amp; Local Search Guides | Abhishek Jain SEO" />
+  <meta property="og:description" content="Practical SEO, Local Search, Technical Indexing, and AI Search (AEO/GEO) guides by Delhi SEO consultant Abhishek Jain." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="${SITE_URL}/blog" />
   <meta property="og:image" content="${SITE_URL}/images/logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SEO Blog &amp; Local Search Guides | Abhishek Jain SEO" />
+  <meta name="twitter:description" content="Practical SEO, Local Search, Technical Indexing, and AI Search (AEO/GEO) guides by Delhi SEO consultant Abhishek Jain." />
+  <meta name="twitter:image" content="${SITE_URL}/images/logo.png" />
   <link rel="icon" type="image/png" href="/images/favicon.png" />
   <link rel="stylesheet" href="/assets/style.css" />
-  <script type="application/ld+json">${JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    name: "Abhishek Jain SEO & AI Search Blog",
-    url: `${SITE_URL}/blog`,
-    author: {
-      "@type": "Person",
-      name: "Abhishek Jain",
-      url: SITE_URL
-    }
-  })}</script>
+  <script type="application/ld+json">${JSON.stringify(blogGraph, null, 2)}</script>
 </head>
 <body>
   <div id="shared-header"></div>

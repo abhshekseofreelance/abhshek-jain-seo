@@ -9,6 +9,7 @@
   <link rel="canonical" href="https://abhishek-jain-seo.vercel.app/service" />
   <meta property="og:title" content="SEO &amp; Digital Marketing Services | Abhishek Jain" />
   <meta property="og:description" content="Explore Technical SEO, Local SEO, On-Page &amp; Content SEO, AI Search Optimization (AEO/GEO), and Google &amp; Meta Ads services by Abhishek Jain." />
+  <meta property="og:site_name" content="Abhishek Jain SEO" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://abhishek-jain-seo.vercel.app/service" />
   <meta property="og:image" content="https://abhishek-jain-seo.vercel.app/images/logo.png" />
@@ -18,20 +19,180 @@
   <meta name="twitter:image" content="https://abhishek-jain-seo.vercel.app/images/logo.png" />
   <link rel="icon" type="image/png" href="/images/favicon.png" />
   <link rel="stylesheet" href="/assets/style.css" />
+
   <script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Abhishek Jain \u2014 Freelance SEO & AI Search Consultant",
-  "url": "https://abhishek-jain-seo.vercel.app",
-  "image": "https://abhishek-jain-seo.vercel.app/images/logo.png",
-  "description": "Independent Technical SEO, Local Search, AI Search (AEO/GEO), and Paid Acquisition consultant based in Delhi, India.",
-  "areaServed": "Delhi, India",
-  "telephone": "+91-98737-76693",
-  "email": "abhijain9873776693@gmail.com",
-  "sameAs": [
-    "https://www.linkedin.com/in/abhishek-jain-seo/"
-  ],
-  "openingHours": "Mo-Su 09:00-19:00"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://abhishek-jain-seo.vercel.app/#website",
+      "name": "Abhishek Jain SEO",
+      "alternateName": [
+        "Abhishek Jain",
+        "Abhishek Jain SEO Consultant"
+      ],
+      "url": "https://abhishek-jain-seo.vercel.app/",
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@id": "https://abhishek-jain-seo.vercel.app/#business"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://abhishek-jain-seo.vercel.app/#business",
+      "name": "Abhishek Jain SEO",
+      "alternateName": "Abhishek Jain — Freelance SEO & AI Search Consultant",
+      "url": "https://abhishek-jain-seo.vercel.app/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://abhishek-jain-seo.vercel.app/images/logo.png"
+      },
+      "image": "https://abhishek-jain-seo.vercel.app/images/logo.png",
+      "description": "Independent Technical SEO, Local Search, On-Page & Content SEO, AI Search Optimization (AEO/GEO), and Paid Acquisition consultant based in Delhi, India.",
+      "founder": {
+        "@id": "https://abhishek-jain-seo.vercel.app/#person"
+      },
+      "telephone": "+91-98737-76693",
+      "email": "abhijain9873776693@gmail.com",
+      "priceRange": "₹₹",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Delhi",
+        "addressRegion": "DL",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Delhi"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/abhishek-jain-seo/"
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://abhishek-jain-seo.vercel.app/service#webpage",
+      "url": "https://abhishek-jain-seo.vercel.app/service",
+      "name": "SEO & Digital Marketing Services | Abhishek Jain SEO",
+      "description": "Explore Technical SEO, Local SEO, On-Page & Content SEO, AI Search Optimization (AEO/GEO), and Google & Meta Ads services by Abhishek Jain.",
+      "isPartOf": {
+        "@id": "https://abhishek-jain-seo.vercel.app/#website"
+      },
+      "about": {
+        "@id": "https://abhishek-jain-seo.vercel.app/#business"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "name": "SEO & Digital Growth Services",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "Service",
+              "name": "Technical SEO & Audits",
+              "url": "https://abhishek-jain-seo.vercel.app/service/technical-seo",
+              "description": "Crawlability, indexing fixes, Core Web Vitals, sitemaps, canonicals, and JSON-LD schema.",
+              "provider": {
+                "@id": "https://abhishek-jain-seo.vercel.app/#business"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "Service",
+              "name": "Local SEO & Google Maps Growth",
+              "url": "https://abhishek-jain-seo.vercel.app/service/local-seo",
+              "description": "Google Business Profile optimization, local citations, NAP consistency, and map-pack calls.",
+              "provider": {
+                "@id": "https://abhishek-jain-seo.vercel.app/#business"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "Service",
+              "name": "On-Page, Content & Off-Page SEO",
+              "url": "https://abhishek-jain-seo.vercel.app/service/on-page-content-seo",
+              "description": "Commercial keyword mapping, CTR metadata upgrades, internal linking, and ethical authority building.",
+              "provider": {
+                "@id": "https://abhishek-jain-seo.vercel.app/#business"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "Service",
+              "name": "AI Search Optimization (AEO & GEO)",
+              "url": "https://abhishek-jain-seo.vercel.app/service/ai-search-aeo-geo",
+              "description": "Answer-first structure, entity clarity, and schema markup for Google AI Overviews.",
+              "provider": {
+                "@id": "https://abhishek-jain-seo.vercel.app/#business"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "Service",
+              "name": "Google Ads, Meta Ads & Social Growth",
+              "url": "https://abhishek-jain-seo.vercel.app/service/paid-ads-social",
+              "description": "High-intent Search PPC, Meta lead funnels, and end-to-end GA4 conversion tracking.",
+              "provider": {
+                "@id": "https://abhishek-jain-seo.vercel.app/#business"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://abhishek-jain-seo.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://abhishek-jain-seo.vercel.app/service"
+        }
+      ]
+    }
+  ]
 }</script>
 </head>
 <body>
