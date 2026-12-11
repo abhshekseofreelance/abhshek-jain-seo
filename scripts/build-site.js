@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Automatic Site Sync Builder (Final Release v2)
+ * Automatic Site Sync Builder (Final Release v3 — Auto Blog Cards with Featured Images)
  * Scans HTML files in the repository and automatically regenerates:
  *  1. sitemap.xml (every public page & /blog/<slug> article)
- *  2. blog.html   (blog hub cards, category filters & rich JSON-LD @graph schema)
+ *  2. blog.html   (auto-synced blog cards with featured images, metadata & rich JSON-LD @graph)
  *  3. .htaccess   (HTTPS force, clean URLs & 301 redirects for Apache/cPanel)
  *
  * Runs automatically during every Vercel deploy (via vercel.json)
@@ -14,7 +14,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
-const SITE_URL = process.env.SITE_URL || "https://abhishek-jain-seo.vercel.app";
+const SITE_URL = (process.env.SITE_URL || "https://abhishek-jain-seo.vercel.app").replace(/\/+$/, "");
 const SITE_NAME = "Abhishek Jain SEO";
 const GSC_TOKEN = "gb8zI1pXaGFLtMHu4K84HN53Yynrc1VwxJXQn6mF-Ic";
 
@@ -56,25 +56,160 @@ function getPriority(route) {
   return "0.75";
 }
 
-function extractMeta(html, fallbackTitle) {
+function decodeHtml(str) {
+  return String(str || "")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&mdash;/gi, "—")
+    .replace(/&ndash;/gi, "–")
+    .replace(/&middot;/gi, "·");
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function escapeAttr(str) {
+  return escapeHtml(str).replace(/'/g, "&#39;");
+}
+
+function parseAttributes(tagStr) {
+  const attrs = {};
+  const attrRe = /([a-zA-Z0-9_:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+  let m;
+  while ((m = attrRe.exec(tagStr)) !== null) {
+    attrs[m[1].toLowerCase()] = decodeHtml((m[2] !== undefined ? m[2] : m[3]).replace(/\s+/g, " ").trim());
+  }
+  return attrs;
+}
+
+/**
+ * Attribute-order-independent <meta> lookup (supports both name/property before or after content).
+ */
+function getMetaMap(html) {
+  const map = {};
+  const metaRe = /<meta\b[^>]*>/gi;
+  let m;
+  while ((m = metaRe.exec(html)) !== null) {
+    const attrs = parseAttributes(m[0]);
+    const key = (attrs.name || attrs.property || "").toLowerCase();
+    if (key && attrs.content !== undefined && !map[key]) {
+      map[key] = attrs.content;
+    }
+  }
+  return map;
+}
+
+function normalizeImagePath(imgUrl) {
+  if (!imgUrl) return "";
+  let clean = imgUrl.trim();
+  if (clean.startsWith(SITE_URL + "/")) {
+    clean = clean.slice(SITE_URL.length);
+  }
+  return clean;
+}
+
+function findLocalSlugImage(slug) {
+  for (const ext of [".webp", ".jpg", ".jpeg", ".png"]) {
+    const rel = `/images/${slug}${ext}`;
+    if (fs.existsSync(path.join(ROOT_DIR, rel.slice(1)))) {
+      return rel;
+    }
+  }
+  return "";
+}
+
+function extractPostImage(html, slug, metaMap, title) {
+  // 1. Featured banner <figure class="blog-featured-banner">...<img ...>
+  const bannerMatch = html.match(/<figure[^>]*class=["'][^"']*blog-featured-banner[^"']*["'][^>]*>[\s\S]*?<img\b[^>]*>/i);
+  if (bannerMatch) {
+    const imgTag = bannerMatch[0].match(/<img\b[^>]*>/i);
+    if (imgTag) {
+      const attrs = parseAttributes(imgTag[0]);
+      if (attrs.src) {
+        return {
+          image: normalizeImagePath(attrs.src),
+          imageAlt: attrs.alt || title
+        };
+      }
+    }
+  }
+
+  // 2. Explicit <meta name="blog-image"> or <meta property="og:image"> (unless generic logo.png when slug image exists)
+  const metaImg = normalizeImagePath(metaMap["blog-image"] || metaMap["og:image"] || "");
+  if (metaImg && !metaImg.endsWith("/images/logo.png")) {
+    return { image: metaImg, imageAlt: title };
+  }
+
+  // 3. Auto-matched /images/<slug>.(webp|jpg|jpeg|png)
+  const slugImg = findLocalSlugImage(slug);
+  if (slugImg) {
+    return { image: slugImg, imageAlt: title };
+  }
+
+  // 4. First non-logo image inside <article>
+  const articleMatch = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
+  if (articleMatch) {
+    const imgRe = /<img\b[^>]*>/gi;
+    let m;
+    while ((m = imgRe.exec(articleMatch[1])) !== null) {
+      const attrs = parseAttributes(m[0]);
+      const src = normalizeImagePath(attrs.src || "");
+      if (src && !src.endsWith("/images/logo.png")) {
+        return { image: src, imageAlt: attrs.alt || title };
+      }
+    }
+  }
+
+  // 5. Fallback to og:image or brand logo
+  return {
+    image: metaImg || "/images/logo.png",
+    imageAlt: title
+  };
+}
+
+function estimateReadTime(html) {
+  const articleMatch = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
+  const body = articleMatch ? articleMatch[1] : html;
+  const text = decodeHtml(body.replace(/<[^>]+>/g, " "));
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  const mins = Math.max(3, Math.round(words / 220));
+  return `${mins} min read`;
+}
+
+function extractMeta(html, slug, fallbackTitle) {
+  const metaMap = getMetaMap(html);
+
   const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-  const descMatch = html.match(/<meta\s+name=["']description["']\s+content=["']([\s\S]*?)["']/i);
-  const catMatch = html.match(/<meta\s+name=["']blog-category["']\s+content=["']([\s\S]*?)["']/i);
-  const badgeMatch = html.match(/<meta\s+name=["']blog-badge["']\s+content=["']([\s\S]*?)["']/i);
-  const dateMatch = html.match(/<meta\s+name=["']blog-date["']\s+content=["']([\s\S]*?)["']/i);
-  const readMatch = html.match(/<meta\s+name=["']blog-read-time["']\s+content=["']([\s\S]*?)["']/i);
+  const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  const rawTitle = titleMatch
+    ? decodeHtml(titleMatch[1].replace(/\s+/g, " ").trim())
+    : h1Match
+      ? decodeHtml(h1Match[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim())
+      : fallbackTitle;
 
-  const rawTitle = titleMatch ? titleMatch[1].replace(/\s+/g, " ").trim() : fallbackTitle;
   const cleanTitle = rawTitle.replace(/\s*\|\s*.*Abhishek Jain.*$/i, "").trim() || fallbackTitle;
-  const description = descMatch
-    ? descMatch[1].replace(/\s+/g, " ").trim()
-    : "Practical guide on SEO, local search, technical indexing, and AI search (AEO/GEO).";
-  const category = catMatch ? catMatch[1].trim().toLowerCase() : "blog-seo";
-  const badge = badgeMatch ? badgeMatch[1].trim() : "SEO Guide";
-  const date = dateMatch ? dateMatch[1].trim() : "";
-  const readTime = readMatch ? readMatch[1].trim() : "";
+  const description =
+    metaMap["description"] ||
+    "Practical guide on SEO, local search, technical indexing, and AI search (AEO/GEO).";
+  const category = (metaMap["blog-category"] || "blog-seo").toLowerCase();
+  const badge = metaMap["blog-badge"] || "SEO Guide";
+  const date = metaMap["blog-date"] || "";
+  const readTime = metaMap["blog-read-time"] || estimateReadTime(html);
+  const { image, imageAlt } = extractPostImage(html, slug, metaMap, cleanTitle);
 
-  return { title: cleanTitle, description, category, badge, date, readTime };
+  const parsedDate = Date.parse(date);
+  const sortTs = Number.isNaN(parsedDate) ? 0 : parsedDate;
+
+  return { title: cleanTitle, description, category, badge, date, readTime, image, imageAlt, sortTs };
 }
 
 function generateSitemap(htmlFiles) {
@@ -113,26 +248,46 @@ function generateBlogHub(htmlFiles) {
         .split("-")
         .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
         .join(" ");
-      const meta = extractMeta(html, fallback);
+      const meta = extractMeta(html, slug, fallback);
+      const fullImgUrl = meta.image.startsWith("http")
+        ? meta.image
+        : `${SITE_URL}${meta.image.startsWith("/") ? "" : "/"}${meta.image}`;
       return {
         slug,
         route: `/blog/${slug}`,
         url: `${SITE_URL}/blog/${slug}`,
+        fullImgUrl,
         ...meta
       };
-    });
+    })
+    .sort((a, b) => b.sortTs - a.sortTs || a.title.localeCompare(b.title));
+
+  const showFilterBar = posts.length >= 3;
+  const filterBarHtml = showFilterBar
+    ? `        <div class="filter-bar" role="tablist" aria-label="Filter Blog Articles">
+          <button type="button" class="filter-btn active" data-filter="all">All Articles (${posts.length})</button>
+          <button type="button" class="filter-btn" data-filter="local-seo">Local SEO</button>
+          <button type="button" class="filter-btn" data-filter="blog-seo">SEO Strategy</button>
+          <button type="button" class="filter-btn" data-filter="ai-search">AEO &amp; GEO</button>
+        </div>\n\n`
+    : "";
 
   const cardsHtml =
     posts.length > 0
       ? posts
           .map((p) => {
             const metaLine = [p.date, p.readTime].filter(Boolean).join(" · ");
-            const metaBlock = metaLine ? `\n          <div class="card-meta">${escapeHtml(metaLine)}</div>` : "";
-            return `        <article class="card" data-category="${escapeAttr(p.category)}">
-          <div class="card-num">${escapeHtml(p.badge.toUpperCase())}</div>
-          <h3>${escapeHtml(p.title)}</h3>${metaBlock}
-          <p>${escapeHtml(p.description)}</p>
-          <a href="${escapeAttr(p.route)}" class="card-link">Read Article &rarr;</a>
+            const metaBlock = metaLine ? `\n            <div class="card-meta">${escapeHtml(metaLine)}</div>` : "";
+            return `        <article class="card blog-card" data-category="${escapeAttr(p.category)}">
+          <a href="${escapeAttr(p.route)}" class="blog-card-media" aria-label="${escapeAttr(p.title)}">
+            <img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.imageAlt)}" loading="lazy" />
+          </a>
+          <div class="blog-card-body">
+            <div class="card-num">${escapeHtml(p.badge.toUpperCase())}</div>
+            <h3><a href="${escapeAttr(p.route)}">${escapeHtml(p.title)}</a></h3>${metaBlock}
+            <p>${escapeHtml(p.description)}</p>
+            <a href="${escapeAttr(p.route)}" class="card-link">Read Article &rarr;</a>
+          </div>
         </article>`;
           })
           .join("\n\n")
@@ -152,7 +307,8 @@ function generateBlogHub(htmlFiles) {
         name: SITE_NAME,
         alternateName: ["Abhishek Jain", "Abhishek Jain SEO Consultant"],
         url: `${SITE_URL}/`,
-        inLanguage: "en-IN"
+        inLanguage: "en-IN",
+        publisher: { "@id": `${SITE_URL}/#business` }
       },
       {
         "@type": "Person",
@@ -177,6 +333,7 @@ function generateBlogHub(htmlFiles) {
           headline: p.title,
           description: p.description,
           url: p.url,
+          image: p.fullImgUrl,
           author: { "@id": `${SITE_URL}/#person` }
         }))
       },
@@ -230,14 +387,7 @@ function generateBlogHub(htmlFiles) {
 
     <section>
       <div class="container">
-        <div class="filter-bar" role="tablist" aria-label="Filter Blog Articles">
-          <button type="button" class="filter-btn active" data-filter="all">All Articles</button>
-          <button type="button" class="filter-btn" data-filter="local-seo">Local SEO</button>
-          <button type="button" class="filter-btn" data-filter="blog-seo">SEO Strategy</button>
-          <button type="button" class="filter-btn" data-filter="ai-search">AEO &amp; GEO</button>
-        </div>
-
-        <div class="grid-3">
+${filterBarHtml}        <div class="grid-3">
 ${cardsHtml}
         </div>
       </div>
@@ -285,18 +435,6 @@ RewriteRule ^(.+?)/?$ $1.html [L]
 ErrorDocument 404 /index.html
 `;
   fs.writeFileSync(path.join(ROOT_DIR, ".htaccess"), htaccess, "utf8");
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function escapeAttr(str) {
-  return escapeHtml(str).replace(/'/g, "&#39;");
 }
 
 const allHtml = walkHtmlFiles(ROOT_DIR);
