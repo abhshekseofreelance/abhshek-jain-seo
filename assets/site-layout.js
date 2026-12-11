@@ -1,66 +1,730 @@
 
-/* =================================
-   HEADER FULL LOGO - BLACK TEXT
-================================= */
+(function () {
+  "use strict";
 
-.nav .brand-full {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
+  // ==========================================
+  // 1. CONFIGURATION
+  // ==========================================
 
-.header-full-logo {
-  display: block;
-  width: 280px;
-  height: auto;
-  object-fit: contain;
-  border: none;
-  box-shadow: none;
-  border-radius: 0;
-}
+  const SITE_CONFIG = Object.freeze({
+    siteName: "Abhishek Jain",
+    tagline: "SEO & AI Search Consultant",
 
-/* =================================
-   FOOTER FULL LOGO - WHITE TEXT
-================================= */
+    siteUrl: "https://abhishek-jain-seo.vercel.app",
 
-.footer-brand {
-  display: inline-flex;
-  align-items: center;
-  margin-bottom: 16px;
-}
+    phoneDisplay: "+91 98737 76693",
+    phoneHref: "tel:+919873776693",
 
-.footer-full-logo {
-  display: block;
-  width: 280px;
-  height: auto;
-  object-fit: contain;
-  border: none;
-  box-shadow: none;
-  border-radius: 0;
-}
+    whatsappBase: "https://wa.me/919873776693",
 
-/* Remove separate HTML branding text */
+    email: "abhijain9873776693@gmail.com",
 
-.brand-full .brand-text-wrap {
-  display: none !important;
-}
+    linkedin: "https://www.linkedin.com/in/abhishek-jain-seo/",
 
-/* =================================
-   RESPONSIVE
-================================= */
+    location: "Delhi, India",
 
-@media (max-width: 768px) {
-  .header-full-logo {
-    width: 220px;
+    logoHeaderSrc: "/images/logo-header.webp",
+    logoFooterSrc: "/images/logo-footer.webp",
+
+    faviconHref: "/images/favicon.png",
+
+    socialImage: "",
+
+    googleSiteVerification:
+      "gb8zI1pXaGFLtMHu4K84HN53Yynrc1VwxJXQn6mF-Ic",
+
+    ga4MeasurementId: ""
+  });
+
+  window.SITE_CONFIG = SITE_CONFIG;
+
+  // ==========================================
+  // 2. HELPERS
+  // ==========================================
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function (char) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[char];
+    });
   }
 
-  .footer-full-logo {
-    width: 240px;
-  }
-}
+  function normalizePath(path) {
+    const clean = (path || "/")
+      .replace(/\/+/g, "/")
+      .replace(/\/+$/, "") || "/";
 
-@media (max-width: 380px) {
-  .header-full-logo {
-    width: 185px;
+    const aliases = {
+      "/index": "/",
+      "/index.html": "/",
+      "/results.html": "/results",
+      "/about.html": "/about",
+      "/contact.html": "/contact"
+    };
+
+    return aliases[clean] || clean;
   }
-}
+
+  function setMeta(name, content, attribute) {
+    if (!content) return;
+
+    const key = attribute || "name";
+
+    let element = document.head.querySelector(
+      `meta[${key}="${name}"]`
+    );
+
+    if (!element) {
+      element = document.createElement("meta");
+      element.setAttribute(key, name);
+      document.head.appendChild(element);
+    }
+
+    element.setAttribute("content", content);
+  }
+
+  function setLink(rel, href) {
+    if (!href) return;
+
+    let element = document.head.querySelector(
+      `link[rel="${rel}"]`
+    );
+
+    if (!element) {
+      element = document.createElement("link");
+      element.rel = rel;
+      document.head.appendChild(element);
+    }
+
+    element.href = href;
+  }
+
+  // ==========================================
+  // 3. PAGE SEO
+  // ==========================================
+
+  const PAGE_META = {
+    "/": {
+      title: "Abhishek Jain | SEO & AI Search Consultant",
+      description:
+        "Grow organic visibility with technical SEO, local SEO, content optimization and AI search strategies. Work with Abhishek Jain."
+    },
+
+    "/service": {
+      title: "SEO Services | Technical, Local & AI SEO | Abhishek Jain",
+      description:
+        "Explore technical SEO, local SEO, on-page SEO, AI search optimization and paid acquisition services."
+    },
+
+    "/service/technical-seo": {
+      title: "Technical SEO Services & Audits | Abhishek Jain",
+      description:
+        "Improve website crawling, indexing, Core Web Vitals, site architecture and technical SEO performance."
+    },
+
+    "/service/local-seo": {
+      title: "Local SEO & Google Maps Optimization | Abhishek Jain",
+      description:
+        "Improve local search visibility, Google Business Profile performance, local rankings and enquiries."
+    },
+
+    "/service/on-page-content-seo": {
+      title: "On-Page SEO & Content Optimization | Abhishek Jain",
+      description:
+        "Improve keyword targeting, search intent, content quality, internal linking and organic performance."
+    },
+
+    "/service/ai-search-aeo-geo": {
+      title: "AI Search Optimization, AEO & GEO | Abhishek Jain",
+      description:
+        "Improve brand visibility across AI-powered search experiences with AEO and GEO strategies."
+    },
+
+    "/service/paid-ads-social": {
+      title: "Google Ads & Meta Ads Management | Abhishek Jain",
+      description:
+        "Build measurable acquisition campaigns with Google Ads, Meta Ads and conversion tracking."
+    },
+
+    "/results": {
+      title: "SEO Results & Case Studies | Abhishek Jain",
+      description:
+        "Explore SEO projects, organic growth results and search visibility improvements."
+    },
+
+    "/proof": {
+      title: "SEO Results & Case Studies | Abhishek Jain",
+      description:
+        "Explore SEO projects, organic growth results and search performance improvements."
+    },
+
+    "/about": {
+      title: "About Abhishek Jain | SEO & AI Search Consultant",
+      description:
+        "Learn about Abhishek Jain, his SEO approach, expertise and growth process."
+    },
+
+    "/contact": {
+      title: "Contact Abhishek Jain | Free SEO Audit",
+      description:
+        "Contact Abhishek Jain to discuss technical SEO, local SEO, AI search and organic growth."
+    },
+
+    "/blog": {
+      title: "SEO Blog & AI Search Insights | Abhishek Jain",
+      description:
+        "Read practical insights on technical SEO, local SEO, Google rankings and AI search."
+    }
+  };
+
+  function initializeSEO() {
+    const path = normalizePath(location.pathname);
+    const page = PAGE_META[path];
+
+    if (page) {
+      document.title = page.title;
+
+      setMeta("description", page.description);
+      setMeta("og:title", page.title, "property");
+      setMeta("og:description", page.description, "property);
+      setMeta("twitter:title", page.title);
+      setMeta("twitter:description", page.description);
+    }
+
+    const canonicalURL = SITE_CONFIG.siteUrl + path;
+
+    setLink("canonical", canonicalURL);
+
+    setMeta("og:type", "website", "property");
+    setMeta("og:url", canonicalURL, "property");
+    setMeta("og:site_name", SITE_CONFIG.siteName, "property);
+    setMeta("twitter:card", "summary_large_image");
+
+    if (SITE_CONFIG.socialImage) {
+      const imageURL = new URL(
+        SITE_CONFIG.socialImage,
+        SITE_CONFIG.siteUrl
+      ).href;
+
+      setMeta("og:image", imageURL, "property");
+      setMeta("twitter:image", imageURL);
+    }
+
+    setMeta(
+      "google-site-verification",
+      SITE_CONFIG.googleSiteVerification
+    );
+
+    setLink("icon", SITE_CONFIG.faviconHref);
+  }
+
+  // ==========================================
+  // 4. GOOGLE ANALYTICS
+  // ==========================================
+
+  function initializeGA4() {
+    const id = SITE_CONFIG.ga4MeasurementId;
+
+    if (!id || !/^G-[A-Z0-9]+$/.test(id)) return;
+
+    if (window.__ABHISHEK_GA4_INITIALIZED__) return;
+
+    window.__ABHISHEK_GA4_INITIALIZED__ = true;
+
+    window.dataLayer = window.dataLayer || [];
+
+    window.gtag = window.gtag || function () {
+      window.dataLayer.push(arguments);
+    };
+
+    window.gtag("js", new Date());
+    window.gtag("config", id);
+
+    const script = document.createElement("script");
+
+    script.async = true;
+    script.src =
+      "https://www.googletagmanager.com/gtag/js?id=" +
+      encodeURIComponent(id);
+
+    document.head.appendChild(script);
+  }
+
+  // ==========================================
+  // 5. PAGE DETECTION
+  // ==========================================
+
+  const path = normalizePath(location.pathname);
+
+  const isHome = path === "/";
+
+  const isServices =
+    path === "/service" ||
+    path.startsWith("/service/");
+
+  const isBlog =
+    path === "/blog" ||
+    path.startsWith("/blog/");
+
+  const isResults =
+    path === "/results" ||
+    path === "/proof";
+
+  const isAbout = path === "/about";
+  const isContact = path === "/contact";
+
+  function activeClass(condition) {
+    return condition ? "active" : "";
+  }
+
+  const waAuditUrl =
+    SITE_CONFIG.whatsappBase +
+    "?text=" +
+    encodeURIComponent(
+      "Hi Abhishek, I'd like to book a free 15-minute SEO audit for my website."
+    );
+
+  // ==========================================
+  // 6. HEADER LOGO
+  // ==========================================
+
+  function getHeaderLogo() {
+    return `
+      <a href="/" class="brand brand-full"
+         aria-label="Abhishek Jain Home">
+
+        <img
+          src="${escapeHTML(SITE_CONFIG.logoHeaderSrc)}"
+          alt="Abhishek Jain - SEO & AI Search Consultant"
+          class="brand-full-logo header-full-logo"
+          width="280"
+          height="74"
+          fetchpriority="high"
+        />
+
+      </a>
+    `;
+  }
+
+  // ==========================================
+  // 7. FOOTER LOGO
+  // ==========================================
+
+  function getFooterLogo() {
+    return `
+      <a href="/" class="brand brand-full footer-brand"
+         aria-label="Abhishek Jain Home">
+
+        <img
+          src="${escapeHTML(SITE_CONFIG.logoFooterSrc)}"
+          alt="Abhishek Jain - SEO & AI Search Consultant"
+          class="brand-full-logo footer-full-logo"
+          width="280"
+          height="74"
+          loading="lazy"
+        />
+
+      </a>
+    `;
+  }
+
+  // ==========================================
+  // 8. HEADER HTML
+  // ==========================================
+
+  const headerHtml = `
+  <header class="nav" data-shared-header="true">
+
+    <div class="container nav-inner">
+
+      ${getHeaderLogo()}
+
+      <nav class="nav-menu" aria-label="Primary Navigation">
+
+        <a href="/" class="${activeClass(isHome)}">Home</a>
+
+        <div class="nav-dropdown">
+
+          <a href="/service"
+             class="dropdown-trigger ${activeClass(isServices)}"
+             aria-haspopup="true">
+            Services &#9662;
+          </a>
+
+          <div class="dropdown-panel" role="menu">
+
+            <a href="/service" class="dropdown-item" role="menuitem">
+              <strong>All SEO Services</strong>
+              <span>Overview, packages &amp; comparison</span>
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <a href="/service/technical-seo" class="dropdown-item" role="menuitem">
+              <strong>Technical SEO &amp; Audits</strong>
+              <span>Crawling, indexing, speed &amp; schema</span>
+            </a>
+
+            <a href="/service/local-seo" class="dropdown-item" role="menuitem">
+              <strong>Local SEO &amp; Google Maps</strong>
+              <span>Business Profile growth, citations &amp; calls</span>
+            </a>
+
+            <a href="/service/on-page-content-seo" class="dropdown-item" role="menuitem">
+              <strong>On-Page &amp; Content SEO</strong>
+              <span>Keyword intent, CTR &amp; content optimization</span>
+            </a>
+
+            <a href="/service/ai-search-aeo-geo" class="dropdown-item" role="menuitem">
+              <strong>AI Search (AEO &amp; GEO)</strong>
+              <span>Google AI Overviews &amp; entity signals</span>
+            </a>
+
+            <a href="/service/paid-ads-social" class="dropdown-item" role="menuitem">
+              <strong>Google &amp; Meta Ads</strong>
+              <span>Search PPC, social funnels &amp; GA4 tracking</span>
+            </a>
+
+          </div>
+        </div>
+
+        <a href="/results" class="${activeClass(isResults)}">Results</a>
+        <a href="/blog" class="${activeClass(isBlog)}">Blog</a>
+        <a href="/about" class="${activeClass(isAbout)}">About</a>
+        <a href="/contact" class="${activeClass(isContact)}">Contact</a>
+
+      </nav>
+
+      <div class="nav-actions">
+
+        <a href="${escapeHTML(waAuditUrl)}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-outline btn-sm">
+          WhatsApp
+        </a>
+
+        <a href="/contact" class="btn btn-primary btn-sm">
+          Free Audit
+        </a>
+
+        <button
+          type="button"
+          class="mobile-toggle"
+          id="mobileToggle"
+          aria-label="Open Navigation Menu"
+          aria-controls="mobileDrawer"
+          aria-expanded="false">
+          &#9776;
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden
+         aria-hidden="true">
+
+      <div class="mobile-drawer-group">
+        <a href="/">Home</a>
+        <a href="/results">Client Results</a>
+        <a href="/blog">Blog</a>
+        <a href="/about">About &amp; Process</a>
+        <a href="/contact">Contact</a>
+      </div>
+
+      <div class="mobile-drawer-group">
+
+        <div class="mobile-drawer-label">SEO Services</div>
+
+        <a href="/service" class="sub-link">All SEO Services</a>
+        <a href="/service/technical-seo" class="sub-link">Technical SEO &amp; Audits</a>
+        <a href="/service/local-seo" class="sub-link">Local SEO &amp; Google Maps</a>
+        <a href="/service/on-page-content-seo" class="sub-link">On-Page &amp; Content SEO</a>
+        <a href="/service/ai-search-aeo-geo" class="sub-link">AI Search (AEO &amp; GEO)</a>
+        <a href="/service/paid-ads-social" class="sub-link">Google &amp; Meta Ads</a>
+
+      </div>
+
+      <div class="mobile-drawer-cta">
+
+        <a href="${escapeHTML(waAuditUrl)}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-outline btn-sm">
+          WhatsApp
+        </a>
+
+        <a href="/contact" class="btn btn-primary btn-sm">
+          Free Audit
+        </a>
+
+      </div>
+
+    </div>
+
+  </header>`;
+
+  // ==========================================
+  // 9. FOOTER HTML
+  // ==========================================
+
+  const footerHtml = `
+  <footer data-shared-footer="true">
+
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-col">
+
+          ${getFooterLogo()}
+
+          <p style="max-width:300px;line-height:1.65;">
+
+            Independent Technical SEO, Local Search,
+            AI Search (AEO/GEO), and Paid Acquisition
+            consultant based in
+            ${escapeHTML(SITE_CONFIG.location)},
+            serving clients locally and worldwide.
+
+          </p>
+
+        </div>
+
+        <div class="footer-col">
+
+          <h4>Services</h4>
+
+          <ul>
+            <li><a href="/service/technical-seo">Technical SEO &amp; Audits</a></li>
+            <li><a href="/service/local-seo">Local SEO &amp; Google Maps</a></li>
+            <li><a href="/service/on-page-content-seo">On-Page &amp; Content SEO</a></li>
+            <li><a href="/service/ai-search-aeo-geo">AI Search (AEO &amp; GEO)</a></li>
+            <li><a href="/service/paid-ads-social">Google &amp; Meta Ads</a></li>
+          </ul>
+
+        </div>
+
+        <div class="footer-col">
+
+          <h4>Quick Links</h4>
+
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/service">All Services</a></li>
+            <li><a href="/results">Client Results</a></li>
+            <li><a href="/about">About &amp; Process</a></li>
+            <li><a href="/contact">Free SEO Audit</a></li>
+          </ul>
+
+        </div>
+
+        <div class="footer-col">
+
+          <h4>Direct Contact</h4>
+
+          <ul>
+
+            <li>
+              <a href="${escapeHTML(SITE_CONFIG.phoneHref)}">
+                ${escapeHTML(SITE_CONFIG.phoneDisplay)}
+              </a>
+            </li>
+
+            <li>
+              <a href="${escapeHTML(waAuditUrl)}"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Message on WhatsApp
+              </a>
+            </li>
+
+            <li>
+              <a href="mailto:${escapeHTML(SITE_CONFIG.email)}">
+                ${escapeHTML(SITE_CONFIG.email)}
+              </a>
+            </li>
+
+            <li>
+              <a href="${escapeHTML(SITE_CONFIG.linkedin)}"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                LinkedIn Profile
+              </a>
+            </li>
+
+            <li>
+              <span>${escapeHTML(SITE_CONFIG.location)} &middot; Remote Worldwide</span>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <span>
+          &copy; ${new Date().getFullYear()}
+          ${escapeHTML(SITE_CONFIG.siteName)}.
+          All rights reserved.
+        </span>
+
+        <span>
+          ${escapeHTML(SITE_CONFIG.location)}
+          &middot;
+          <a href="/contact" style="color:#94a3b8;">
+            Request a Free Audit
+          </a>
+        </span>
+
+      </div>
+
+    </div>
+
+  </footer>`;
+
+  // ==========================================
+  // 10. RENDER HEADER AND FOOTER
+  // ==========================================
+
+  function renderSharedElements() {
+
+    let headerSlot = document.getElementById("shared-header");
+
+    let existingHeader = document.querySelector(
+      'header[data-shared-header="true"]'
+    ) || document.querySelector("header.nav");
+
+    if (headerSlot) {
+      headerSlot.outerHTML = headerHtml;
+    } else if (existingHeader) {
+      existingHeader.outerHTML = headerHtml;
+    } else {
+      document.body.insertAdjacentHTML(
+        "afterbegin",
+        headerHtml
+      );
+    }
+
+    let footerSlot = document.getElementById("shared-footer");
+
+    let existingFooter = document.querySelector(
+      'footer[data-shared-footer="true"]'
+    ) || document.querySelector("footer");
+
+    if (footerSlot) {
+      footerSlot.outerHTML = footerHtml;
+    } else if (existingFooter) {
+      existingFooter.outerHTML = footerHtml;
+    } else {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        footerHtml
+      );
+    }
+  }
+
+  // ==========================================
+  // 11. MOBILE NAVIGATION
+  // ==========================================
+
+  function initializeMobileNavigation() {
+
+    const toggle = document.getElementById("mobileToggle");
+    const drawer = document.getElementById("mobileDrawer");
+
+    if (!toggle || !drawer) return;
+
+    function openMenu() {
+      drawer.hidden = false;
+      drawer.classList.add("active");
+      drawer.setAttribute("aria-hidden", "false");
+
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "Close Navigation Menu");
+      toggle.innerHTML = "&times;";
+    }
+
+    function closeMenu() {
+      drawer.classList.remove("active");
+      drawer.hidden = true;
+      drawer.setAttribute("aria-hidden", "true");
+
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open Navigation Menu");
+      toggle.innerHTML = "&#9776;";
+    }
+
+    toggle.addEventListener("click", function () {
+      const isOpen =
+        toggle.getAttribute("aria-expanded") === "true";
+
+      if (isOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    drawer.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (
+        event.key === "Escape" &&
+        toggle.getAttribute("aria-expanded") === "true"
+      ) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 900) {
+        closeMenu();
+      }
+    });
+  }
+
+  // ==========================================
+  // 12. INITIALIZE
+  // ==========================================
+
+  function initializeWebsite() {
+
+    try {
+      initializeSEO();
+      initializeGA4();
+
+      renderSharedElements();
+
+      initializeMobileNavigation();
+
+    } catch (error) {
+      console.error(
+        "Abhishek Jain website initialization error:",
+        error
+      );
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initializeWebsite,
+      { once: true }
+    );
+  } else {
+    initializeWebsite();
+  }
+
+})();
