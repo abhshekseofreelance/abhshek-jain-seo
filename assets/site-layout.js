@@ -2,12 +2,12 @@
 (function () {
   "use strict";
 
-  // Prevent duplicate initialization
+  // Prevent duplicate execution
   if (window.__ABHISHEK_SITE_INITIALIZED__) return;
   window.__ABHISHEK_SITE_INITIALIZED__ = true;
 
   // ==========================================
-  // 1. WEBSITE CONFIGURATION
+  // 1. SITE CONFIGURATION
   // ==========================================
 
   const SITE_CONFIG = Object.freeze({
@@ -18,30 +18,33 @@
 
     phoneDisplay: "+91 98737 76693",
     phoneHref: "tel:+919873776693",
+
     whatsappBase: "https://wa.me/919873776693",
 
     email: "abhijain9873776693@gmail.com",
+
     linkedin: "https://www.linkedin.com/in/abhishek-jain-seo/",
 
     location: "Delhi, India",
 
-    logoSrc: "/images/logo.png",
-    faviconHref: "/images/favicon-48.png",
+    // Complete horizontal logo image
+    logoSrc: "/images/full-logo-dark.webp",
 
-    // Add your actual social sharing image when ready.
+    faviconHref: "/images/favicon.png",
+
     socialImage: "",
 
     googleSiteVerification:
       "gb8zI1pXaGFLtMHu4K84HN53Yynrc1VwxJXQn6mF-Ic",
 
-    // Enter your real GA4 ID, e.g. G-XXXXXXXXXX
+    // Add your actual GA4 ID when available
     ga4MeasurementId: ""
   });
 
   window.SITE_CONFIG = SITE_CONFIG;
 
   // ==========================================
-  // 2. SECURITY AND HELPER FUNCTIONS
+  // 2. HELPER FUNCTIONS
   // ==========================================
 
   function escapeHTML(value) {
@@ -59,15 +62,24 @@
   function normalizePath(path) {
     const clean = (path || "/")
       .replace(/\/+/g, "/")
-      .replace(/\/+$/, "");
+      .replace(/\/+$/, "") || "/";
 
-    return clean || "/";
+    const aliases = {
+      "/index": "/",
+      "/index.html": "/",
+      "/results.html": "/results",
+      "/about.html": "/about",
+      "/contact.html": "/contact"
+    };
+
+    return aliases[clean] || clean;
   }
 
   function setMeta(name, content, attribute) {
     if (!content) return;
 
     const key = attribute || "name";
+
     let element = document.head.querySelector(
       `meta[${key}="${name}"]`
     );
@@ -98,14 +110,14 @@
   }
 
   // ==========================================
-  // 3. PAGE-SPECIFIC SEO CONFIGURATION
+  // 3. PAGE SEO CONFIGURATION
   // ==========================================
 
   const PAGE_META = {
     "/": {
       title: "Abhishek Jain | SEO & AI Search Consultant",
       description:
-        "Grow your organic visibility with technical SEO, local SEO, content optimization and AI search strategies. Work with Abhishek Jain."
+        "Grow organic visibility with technical SEO, local SEO, content optimization and AI search strategies. Work with Abhishek Jain."
     },
 
     "/service": {
@@ -117,7 +129,7 @@
     "/service/technical-seo": {
       title: "Technical SEO Services & Audits | Abhishek Jain",
       description:
-        "Improve website crawling, indexing, Core Web Vitals, site architecture and technical SEO performance."
+        "Improve crawling, indexing, website speed, Core Web Vitals and technical SEO performance."
     },
 
     "/service/local-seo": {
@@ -135,7 +147,7 @@
     "/service/ai-search-aeo-geo": {
       title: "AI Search Optimization, AEO & GEO | Abhishek Jain",
       description:
-        "Improve your brand's visibility across AI-powered search experiences with Answer Engine Optimization and Generative Engine Optimization."
+        "Improve brand visibility across AI-powered search experiences with Answer Engine Optimization and Generative Engine Optimization."
     },
 
     "/service/paid-ads-social": {
@@ -147,7 +159,7 @@
     "/results": {
       title: "SEO Results & Case Studies | Abhishek Jain",
       description:
-        "Explore SEO projects, organic growth results, search visibility improvements and client case studies."
+        "Explore SEO projects, organic growth results and search visibility improvements."
     },
 
     "/proof": {
@@ -163,7 +175,7 @@
     },
 
     "/contact": {
-      title: "Contact Abhishek Jain | Request a Free SEO Audit",
+      title: "Contact Abhishek Jain | Free SEO Audit",
       description:
         "Contact Abhishek Jain to discuss technical SEO, local SEO, AI search optimization and organic growth opportunities."
     },
@@ -176,42 +188,33 @@
   };
 
   // ==========================================
-  // 4. APPLY SEO METADATA
+  // 4. SEO INITIALIZATION
   // ==========================================
 
   function initializeSEO() {
     const path = normalizePath(window.location.pathname);
-    const page = PAGE_META[path];
 
-    // Only override metadata when a matching page exists.
-    // Other pages retain their own existing metadata.
+    const page = PAGE_META[path];
 
     if (page) {
       document.title = page.title;
 
       setMeta("description", page.description);
+
       setMeta("og:title", page.title, "property");
       setMeta("og:description", page.description, "property");
+
       setMeta("twitter:title", page.title);
       setMeta("twitter:description", page.description);
     }
 
-    // Canonical URL: remove query parameters and fragments.
-    const canonicalURL = SITE_CONFIG.siteUrl + path;
+    const canonicalURL =
+      SITE_CONFIG.siteUrl + path;
 
     setLink("canonical", canonicalURL);
 
-    setMeta(
-      "og:type",
-      "website",
-      "property"
-    );
-
-    setMeta(
-      "og:url",
-      canonicalURL,
-      "property"
-    );
+    setMeta("og:type", "website", "property");
+    setMeta("og:url", canonicalURL, "property");
 
     setMeta(
       "og:site_name",
@@ -224,12 +227,6 @@
       "summary_large_image"
     );
 
-    setMeta(
-      "twitter:site",
-      "@",
-    );
-
-    // Only add a social image if the actual image is configured.
     if (SITE_CONFIG.socialImage) {
       const imageURL = new URL(
         SITE_CONFIG.socialImage,
@@ -240,22 +237,12 @@
       setMeta("twitter:image", imageURL);
     }
 
-    // Google Search Console verification
-    if (SITE_CONFIG.googleSiteVerification) {
-      setMeta(
-        "google-site-verification",
-        SITE_CONFIG.googleSiteVerification
-      );
-    }
+    setMeta(
+      "google-site-verification",
+      SITE_CONFIG.googleSiteVerification
+    );
 
-    // Favicon
-    if (!document.querySelector('link[rel="icon"]')) {
-      const favicon = document.createElement("link");
-      favicon.rel = "icon";
-      favicon.type = "image/png";
-      favicon.href = SITE_CONFIG.faviconHref;
-      document.head.appendChild(favicon);
-    }
+    setLink("icon", SITE_CONFIG.faviconHref);
   }
 
   // ==========================================
@@ -263,16 +250,10 @@
   // ==========================================
 
   function initializeGA4() {
-    const measurementId = SITE_CONFIG.ga4MeasurementId;
+    const id = SITE_CONFIG.ga4MeasurementId;
 
-    if (
-      !measurementId ||
-      !/^G-[A-Z0-9]+$/.test(measurementId)
-    ) {
-      return;
-    }
+    if (!id || !/^G-[A-Z0-9]+$/.test(id)) return;
 
-    // Avoid duplicate GA4 installation.
     if (window.__ABHISHEK_GA4_INITIALIZED__) return;
 
     window.__ABHISHEK_GA4_INITIALIZED__ = true;
@@ -284,8 +265,7 @@
     };
 
     window.gtag("js", new Date());
-
-    window.gtag("config", measurementId);
+    window.gtag("config", id);
 
     const script = document.createElement("script");
 
@@ -293,7 +273,7 @@
 
     script.src =
       "https://www.googletagmanager.com/gtag/js?id=" +
-      encodeURIComponent(measurementId);
+      encodeURIComponent(id);
 
     document.head.appendChild(script);
   }
@@ -326,12 +306,8 @@
     return condition ? "active" : "";
   }
 
-  function currentPage(condition) {
-    return condition ? 'aria-current="page"' : "";
-  }
-
   // ==========================================
-  // 7. WHATSAPP AUDIT LINK
+  // 7. WHATSAPP AUDIT URL
   // ==========================================
 
   const waAuditUrl =
@@ -342,7 +318,43 @@
     );
 
   // ==========================================
-  // 8. SHARED HEADER
+  // 8. FULL LOGO HTML
+  // ==========================================
+
+  function getHeaderLogo() {
+    return `
+      <a href="/" class="brand brand-full" aria-label="Abhishek Jain Home">
+        <img
+          src="${escapeHTML(SITE_CONFIG.logoSrc)}"
+          alt="Abhishek Jain - SEO & AI Search Consultant"
+          class="brand-full-logo"
+          width="280"
+          height="74"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </a>
+    `;
+  }
+
+  function getFooterLogo() {
+    return `
+      <a href="/" class="brand brand-full footer-brand" aria-label="Abhishek Jain Home">
+        <img
+          src="${escapeHTML(SITE_CONFIG.logoSrc)}"
+          alt="Abhishek Jain - SEO & AI Search Consultant"
+          class="brand-full-logo"
+          width="280"
+          height="74"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+    `;
+  }
+
+  // ==========================================
+  // 9. SHARED HEADER
   // ==========================================
 
   const headerHtml = `
@@ -350,34 +362,12 @@
 
     <div class="container nav-inner">
 
-      <a href="/" class="brand" aria-label="Abhishek Jain Home">
-
-        <img
-          src="${escapeHTML(SITE_CONFIG.logoSrc)}"
-          alt="Abhishek Jain SEO Consultant logo"
-          class="brand-logo-img"
-          width="48"
-          height="48"
-          fetchpriority="high"
-        />
-
-        <span class="brand-text-wrap">
-          <span class="brand-name">
-            ${escapeHTML(SITE_CONFIG.siteName)}
-          </span>
-
-          <span class="brand-sub">
-            ${escapeHTML(SITE_CONFIG.tagline)}
-          </span>
-        </span>
-
-      </a>
+      ${getHeaderLogo()}
 
       <nav class="nav-menu" aria-label="Primary Navigation">
 
-        <a href="/"
-          class="${activeClass(isHome)}"
-          ${currentPage(isHome)}>
+        <a href="/" class="${activeClass(isHome)}"
+          ${isHome ? 'aria-current="page"' : ''}>
           Home
         </a>
 
@@ -426,29 +416,22 @@
             </a>
 
           </div>
+
         </div>
 
-        <a href="/results"
-          class="${activeClass(isResults)}"
-          ${currentPage(isResults)}>
+        <a href="/results" class="${activeClass(isResults)}">
           Results
         </a>
 
-        <a href="/blog"
-          class="${activeClass(isBlog)}"
-          ${currentPage(isBlog)}>
+        <a href="/blog" class="${activeClass(isBlog)}">
           Blog
         </a>
 
-        <a href="/about"
-          class="${activeClass(isAbout)}"
-          ${currentPage(isAbout)}>
+        <a href="/about" class="${activeClass(isAbout)}">
           About
         </a>
 
-        <a href="/contact"
-          class="${activeClass(isContact)}"
-          ${currentPage(isContact)}>
+        <a href="/contact" class="${activeClass(isContact)}">
           Contact
         </a>
 
@@ -503,9 +486,7 @@
 
       <div class="mobile-drawer-group">
 
-        <div class="mobile-drawer-label">
-          SEO Services
-        </div>
+        <div class="mobile-drawer-label">SEO Services</div>
 
         <a href="/service" class="sub-link">All SEO Services</a>
         <a href="/service/technical-seo" class="sub-link">Technical SEO &amp; Audits</a>
@@ -538,7 +519,7 @@
   </header>`;
 
   // ==========================================
-  // 9. SHARED FOOTER
+  // 10. SHARED FOOTER
   // ==========================================
 
   const footerHtml = `
@@ -550,32 +531,9 @@
 
         <div class="footer-col">
 
-          <a href="/" class="brand" style="color:#fff; margin-bottom:12px;">
+          ${getFooterLogo()}
 
-            <img
-              src="${escapeHTML(SITE_CONFIG.logoSrc)}"
-              alt="Abhishek Jain logo"
-              class="brand-logo-img"
-              width="48"
-              height="48"
-              loading="lazy"
-            />
-
-            <span class="brand-text-wrap">
-
-              <span class="brand-name">
-                ${escapeHTML(SITE_CONFIG.siteName)}
-              </span>
-
-              <span class="brand-sub">
-                ${escapeHTML(SITE_CONFIG.tagline)}
-              </span>
-
-            </span>
-
-          </a>
-
-          <p style="max-width:300px; line-height:1.65;">
+          <p style="max-width:300px;line-height:1.65;">
 
             Independent Technical SEO, Local Search,
             AI Search (AEO/GEO), and Paid Acquisition
@@ -688,29 +646,33 @@
   </footer>`;
 
   // ==========================================
-  // 10. RENDER SHARED HEADER AND FOOTER
+  // 11. RENDER HEADER AND FOOTER
   // ==========================================
 
   function renderSharedElements() {
 
-    const headerSlot = document.getElementById("shared-header");
+    const headerSlot =
+      document.getElementById("shared-header");
 
     if (headerSlot) {
       headerSlot.outerHTML = headerHtml;
     } else {
-      const existingHeader = document.querySelector("header.nav");
+      const existingHeader =
+        document.querySelector("header.nav");
 
       if (existingHeader) {
         existingHeader.outerHTML = headerHtml;
       }
     }
 
-    const footerSlot = document.getElementById("shared-footer");
+    const footerSlot =
+      document.getElementById("shared-footer");
 
     if (footerSlot) {
       footerSlot.outerHTML = footerHtml;
     } else {
-      const existingFooter = document.querySelector("footer");
+      const existingFooter =
+        document.querySelector("footer");
 
       if (existingFooter) {
         existingFooter.outerHTML = footerHtml;
@@ -719,33 +681,52 @@
   }
 
   // ==========================================
-  // 11. MOBILE NAVIGATION
+  // 12. MOBILE NAVIGATION
   // ==========================================
 
   function initializeMobileNavigation() {
 
-    const toggle = document.getElementById("mobileToggle");
-    const drawer = document.getElementById("mobileDrawer");
+    const toggle =
+      document.getElementById("mobileToggle");
+
+    const drawer =
+      document.getElementById("mobileDrawer");
 
     if (!toggle || !drawer) return;
 
     function openMenu() {
+
       drawer.hidden = false;
+
       drawer.classList.add("active");
+
       drawer.setAttribute("aria-hidden", "false");
 
       toggle.setAttribute("aria-expanded", "true");
-      toggle.setAttribute("aria-label", "Close Navigation Menu");
+
+      toggle.setAttribute(
+        "aria-label",
+        "Close Navigation Menu"
+      );
+
       toggle.innerHTML = "&times;";
     }
 
     function closeMenu() {
+
       drawer.classList.remove("active");
+
       drawer.hidden = true;
+
       drawer.setAttribute("aria-hidden", "true");
 
       toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open Navigation Menu");
+
+      toggle.setAttribute(
+        "aria-label",
+        "Open Navigation Menu"
+      );
+
       toggle.innerHTML = "&#9776;";
     }
 
@@ -762,14 +743,12 @@
 
     });
 
-    // Close menu when a navigation link is clicked.
     drawer.querySelectorAll("a").forEach(function (link) {
 
       link.addEventListener("click", closeMenu);
 
     });
 
-    // Close menu with Escape key.
     document.addEventListener("keydown", function (event) {
 
       if (
@@ -782,7 +761,6 @@
 
     });
 
-    // Close menu when switching to desktop width.
     window.addEventListener("resize", function () {
 
       if (window.innerWidth > 900) {
@@ -794,7 +772,7 @@
   }
 
   // ==========================================
-  // 12. INITIALIZE WEBSITE
+  // 13. WEBSITE INITIALIZATION
   // ==========================================
 
   function initializeWebsite() {
