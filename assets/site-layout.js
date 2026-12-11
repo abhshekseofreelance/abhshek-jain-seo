@@ -25,7 +25,7 @@
 
     location: "Delhi, India",
 
-    logoSrc: "/images/logo.webp",
+    logoSrc: "/images/logo.png",
     faviconHref: "/images/favicon-48.png",
 
     // Add your actual social sharing image when ready.
