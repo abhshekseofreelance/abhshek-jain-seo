@@ -28,7 +28,7 @@
     location: "Delhi, India",
 
     // Complete horizontal logo image
-    logoSrc: "/images/full-logo-dark.webp",
+    logoSrc: "/images/logo.webp",
 
     faviconHref: "/images/favicon.png",
 
