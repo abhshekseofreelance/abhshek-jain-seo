@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Mobile Navigation Drawer (supports dynamically injected shared header)
+  // 1. Mobile Navigation Drawer
   document.addEventListener('click', (e) => {
     const toggleBtn = e.target.closest('#mobileToggle');
     const drawer = document.getElementById('mobileDrawer');
@@ -7,6 +7,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const isOpen = drawer.classList.toggle('open');
       toggleBtn.setAttribute('aria-expanded', String(isOpen));
       toggleBtn.textContent = isOpen ? '✕' : '☰';
+      return;
+    }
+    if (drawer && drawer.classList.contains('open') && e.target.closest('#mobileDrawer a')) {
+      drawer.classList.remove('open');
+      const btn = document.getElementById('mobileToggle');
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = '☰';
+      }
     }
   });
 
@@ -21,17 +30,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const target = btn.getAttribute('data-filter');
         filterItems.forEach((item) => {
           const cats = (item.getAttribute('data-category') || '').split(' ');
-          if (target === 'all' || cats.includes(target)) {
-            item.style.display = '';
-          } else {
-            item.style.display = 'none';
-          }
+          item.style.display = (target === 'all' || cats.includes(target)) ? '' : 'none';
         });
       });
     });
   }
 
-  // 3. Screenshot Lightbox Zoom
+  // 3. Analytics Screenshot Lightbox
   const lightbox = document.getElementById('shotLightbox');
   const lbImg = document.getElementById('lbImg');
   const lbTitle = document.getElementById('lbTitle');
@@ -63,30 +68,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Interactive Free SEO Audit Request Form (Contact Page)
+  // 4. Contact Page Free Audit Builder
   const auditForm = document.getElementById('auditRequestForm');
   if (auditForm) {
     const buildSummary = () => {
       const name = (document.getElementById('clientName')?.value || '').trim();
       const website = (document.getElementById('clientWebsite')?.value || '').trim();
-      const service = (document.getElementById('clientService')?.value || 'Blog-Led SEO & Growth Audit').trim();
+      const service = (document.getElementById('clientService')?.value || 'Full SEO Audit').trim();
       const location = (document.getElementById('clientLocation')?.value || '').trim();
       const notes = (document.getElementById('clientNotes')?.value || '').trim();
 
       return [
-        `Hi Abhishek, I'd like to request a Free 15-Minute SEO & Growth Audit.`,
+        `Hi Abhishek, I'd like to request a Free 15-Minute SEO Audit.`,
         name ? `• Name: ${name}` : '',
         website ? `• Website / Profile: ${website}` : '',
         `• Primary Focus: ${service}`,
-        location ? `• Target City / Market: ${location}` : '',
+        location ? `• Target Location: ${location}` : '',
         notes ? `• Goals / Notes: ${notes}` : ''
       ].filter(Boolean).join('\n');
     };
 
     auditForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const msg = encodeURIComponent(buildSummary());
-      window.open(`https://wa.me/919873776693?text=${msg}`, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/919873776693?text=${encodeURIComponent(buildSummary())}`, '_blank', 'noopener,noreferrer');
     });
 
     const emailBtn = document.getElementById('sendEmailAudit');
@@ -99,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 5. Sticky Sidebar Blog Enquiry Form
+  // 5. Blog Sidebar Enquiry Form
   const blogSidebarForm = document.getElementById('blogSidebarForm');
   if (blogSidebarForm) {
     const articleTitle = document.body.getAttribute('data-article-title') || document.title;
@@ -108,27 +112,26 @@ document.addEventListener('DOMContentLoaded', () => {
       const name = (document.getElementById('sidebarName')?.value || '').trim();
       const contact = (document.getElementById('sidebarContact')?.value || '').trim();
       const website = (document.getElementById('sidebarWebsite')?.value || '').trim();
-      const goal = (document.getElementById('sidebarGoal')?.value || 'Blog Traffic & Organic SEO Growth').trim();
+      const goal = (document.getElementById('sidebarGoal')?.value || 'Monthly SEO Retainer').trim();
 
       return [
-        `Hi Abhishek, I read "${articleTitle}" on your SEO blog and want to discuss my site.`,
+        `Hi Abhishek, I read "${articleTitle}" and would like to discuss SEO for my business.`,
         name ? `• Name: ${name}` : '',
         contact ? `• Phone / Email: ${contact}` : '',
-        website ? `• Website URL: ${website}` : '',
-        `• Growth Goal: ${goal}`
+        website ? `• Website / Profile: ${website}` : '',
+        `• Primary Goal: ${goal}`
       ].filter(Boolean).join('\n');
     };
 
     blogSidebarForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const msg = encodeURIComponent(buildBlogSummary());
-      window.open(`https://wa.me/919873776693?text=${msg}`, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/919873776693?text=${encodeURIComponent(buildBlogSummary())}`, '_blank', 'noopener,noreferrer');
     });
 
     const sidebarEmailBtn = document.getElementById('sidebarEmailBtn');
     if (sidebarEmailBtn) {
       sidebarEmailBtn.addEventListener('click', () => {
-        const subject = encodeURIComponent(`SEO Enquiry from Blog: ${articleTitle}`);
+        const subject = encodeURIComponent(`SEO Enquiry: ${articleTitle}`);
         const body = encodeURIComponent(buildBlogSummary());
         window.location.href = `mailto:abhijain9873776693@gmail.com?subject=${subject}&body=${body}`;
       });

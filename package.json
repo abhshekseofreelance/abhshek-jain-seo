@@ -1,8 +1,8 @@
 {
   "name": "abhishek-jain-seo",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Auto-syncing SEO portfolio, blog hub, sitemap, and rewrite rules for Abhishek Jain",
+  "description": "Abhishek Jain \u2014 Freelance SEO & AI Search Consultant Website with Auto-Sync Sitemap, Blog Hub, and .htaccess",
   "scripts": {
     "build": "node scripts/build-site.js",
     "sync": "node scripts/build-site.js"

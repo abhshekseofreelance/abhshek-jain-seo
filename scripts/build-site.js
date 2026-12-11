@@ -1,14 +1,13 @@
 #!/usr/bin/env node
 /**
- * Automatic Portfolio & Blog Builder
- * Scans HTML files in the project and automatically regenerates:
- *  1. sitemap.xml (every public page & /blog/<slug> post, excluding utility/template files)
- *  2. blog.html (blog index cards & category filters from /blog/*.html articles)
- *  3. .htaccess (clean URLs, HTTPS redirect & 301 redirects for Apache/cPanel hosts)
+ * Automatic Site Sync Builder (Final Release)
+ * Scans HTML files in the repository and automatically regenerates:
+ *  1. sitemap.xml (every public page & /blog/<slug> article)
+ *  2. blog.html   (blog hub cards & category filters from /blog/*.html)
+ *  3. .htaccess   (HTTPS force, clean URLs & 301 redirects for Apache/cPanel)
  *
- * Usage:
- *   node scripts/build-site.js
- *   (Runs automatically on Vercel build and via GitHub Actions on push to main)
+ * Runs automatically during every Vercel deploy (via vercel.json)
+ * and via GitHub Actions on push to main.
  */
 
 const fs = require("fs");
@@ -16,6 +15,7 @@ const path = require("path");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 const SITE_URL = process.env.SITE_URL || "https://abhishek-jain-seo.vercel.app";
+const GSC_TOKEN = "gb8zI1pXaGFLtMHu4K84HN53Yynrc1VwxJXQn6mF-Ic";
 
 const EXCLUDED_PREFIXES = ["_"];
 const EXCLUDED_DIRS = new Set([".git", ".github", ".vercel", "node_modules", "scripts", "assets", "images"]);
@@ -60,16 +60,20 @@ function extractMeta(html, fallbackTitle) {
   const descMatch = html.match(/<meta\s+name=["']description["']\s+content=["']([\s\S]*?)["']/i);
   const catMatch = html.match(/<meta\s+name=["']blog-category["']\s+content=["']([\s\S]*?)["']/i);
   const badgeMatch = html.match(/<meta\s+name=["']blog-badge["']\s+content=["']([\s\S]*?)["']/i);
+  const dateMatch = html.match(/<meta\s+name=["']blog-date["']\s+content=["']([\s\S]*?)["']/i);
+  const readMatch = html.match(/<meta\s+name=["']blog-read-time["']\s+content=["']([\s\S]*?)["']/i);
 
   const rawTitle = titleMatch ? titleMatch[1].replace(/\s+/g, " ").trim() : fallbackTitle;
   const cleanTitle = rawTitle.replace(/\s*\|\s*.*Abhishek Jain.*$/i, "").trim() || fallbackTitle;
   const description = descMatch
     ? descMatch[1].replace(/\s+/g, " ").trim()
-    : "Practical guide on SEO, organic traffic, local search, and AI search (AEO/GEO).";
+    : "Practical guide on SEO, local search, technical indexing, and AI search (AEO/GEO).";
   const category = catMatch ? catMatch[1].trim().toLowerCase() : "blog-seo";
   const badge = badgeMatch ? badgeMatch[1].trim() : "SEO Guide";
+  const date = dateMatch ? dateMatch[1].trim() : "";
+  const readTime = readMatch ? readMatch[1].trim() : "";
 
-  return { title: cleanTitle, description, category, badge };
+  return { title: cleanTitle, description, category, badge, date, readTime };
 }
 
 function generateSitemap(htmlFiles) {
@@ -97,8 +101,8 @@ function generateSitemap(htmlFiles) {
   return sortedRoutes;
 }
 
-function generateBlogHub(blogFiles) {
-  const posts = blogFiles
+function generateBlogHub(htmlFiles) {
+  const posts = htmlFiles
     .filter((f) => f.startsWith("blog/") && !path.basename(f).startsWith("_"))
     .map((relFile) => {
       const slug = path.basename(relFile, ".html");
@@ -119,32 +123,34 @@ function generateBlogHub(blogFiles) {
   const cardsHtml =
     posts.length > 0
       ? posts
-          .map(
-            (p) => `        <article class="card" data-category="${escapeAttr(p.category)}">
+          .map((p) => {
+            const metaLine = [p.date, p.readTime].filter(Boolean).join(" · ");
+            const metaBlock = metaLine ? `\n          <div class="card-meta">${escapeHtml(metaLine)}</div>` : "";
+            return `        <article class="card" data-category="${escapeAttr(p.category)}">
           <div class="card-num">${escapeHtml(p.badge.toUpperCase())}</div>
-          <h3>${escapeHtml(p.title)}</h3>
+          <h3>${escapeHtml(p.title)}</h3>${metaBlock}
           <p>${escapeHtml(p.description)}</p>
           <a href="${escapeAttr(p.route)}" class="card-link">Read Article &rarr;</a>
-        </article>`
-          )
+        </article>`;
+          })
           .join("\n\n")
       : `        <article class="card" data-category="blog-seo">
           <div class="card-num">AUTO-SYNC READY</div>
-          <h3>Add Any .html File Inside /blog/</h3>
-          <p>Drop a new HTML article into the blog/ folder and push to GitHub to publish it automatically in the hub and sitemap.</p>
-          <a href="/contact" class="card-link">Request an SEO Audit &rarr;</a>
+          <h3>Add Any Article Inside /blog/</h3>
+          <p>Drop a new HTML blog post into the blog/ folder and commit to main to publish it automatically.</p>
+          <a href="/contact" class="card-link">Request Free Audit &rarr;</a>
         </article>`;
 
   const blogHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="gb8zI1pXaGFLtMHu4K84HN53Yynrc1VwxJXQn6mF-Ic" />
+  <meta name="google-site-verification" content="${GSC_TOKEN}" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SEO Blog &amp; Organic Growth Guides | Abhishek Jain</title>
+  <title>SEO Blog &amp; Local Search Guides | Abhishek Jain</title>
   <meta name="description" content="Practical SEO, Local Search, Technical Indexing, and AI Search (AEO/GEO) guides by Delhi SEO consultant Abhishek Jain." />
   <link rel="canonical" href="${SITE_URL}/blog" />
-  <meta property="og:title" content="SEO Blog &amp; Organic Growth Guides | Abhishek Jain" />
+  <meta property="og:title" content="SEO Blog &amp; Local Search Guides | Abhishek Jain" />
   <meta property="og:description" content="Practical SEO, Local Search, Technical Indexing, and AI Search (AEO/GEO) guides by Abhishek Jain." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="${SITE_URL}/blog" />
@@ -155,7 +161,7 @@ function generateBlogHub(blogFiles) {
   <script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: "Abhishek Jain SEO & Digital Marketing Blog",
+    name: "Abhishek Jain SEO & AI Search Blog",
     url: `${SITE_URL}/blog`,
     author: {
       "@type": "Person",
@@ -170,11 +176,11 @@ function generateBlogHub(blogFiles) {
   <main>
     <section class="page-hero">
       <div class="container">
-        <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>SEO Blog</span></div>
-        <div class="pill-dark"><span class="pill-dot"></span>SEO Blog &amp; Organic Growth Guides</div>
-        <h1>Search Guides Built to Drive Qualified Traffic &amp; Enquiries</h1>
+        <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Blog</span></div>
+        <div class="pill-dark"><span class="pill-dot"></span>SEO Blog &amp; Growth Guides</div>
+        <h1>Practical Guides on SEO, Local Search &amp; AI Overviews</h1>
         <p>
-          Actionable guides on local SEO, technical indexing, and AI Overviews (AEO/GEO)—automatically synced from every published article.
+          Clear, experience-backed guides automatically synced from every published article in the blog library.
         </p>
       </div>
     </section>
@@ -184,7 +190,7 @@ function generateBlogHub(blogFiles) {
         <div class="filter-bar" role="tablist" aria-label="Filter Blog Articles">
           <button type="button" class="filter-btn active" data-filter="all">All Articles</button>
           <button type="button" class="filter-btn" data-filter="local-seo">Local SEO</button>
-          <button type="button" class="filter-btn" data-filter="blog-seo">SEO &amp; Content</button>
+          <button type="button" class="filter-btn" data-filter="blog-seo">SEO Strategy</button>
           <button type="button" class="filter-btn" data-filter="ai-search">AEO &amp; GEO</button>
         </div>
 
@@ -215,11 +221,11 @@ RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# 301 Redirect old /services URLs to canonical /service URLs
+# 301 Redirect legacy /services URLs to canonical /service URLs
 RewriteRule ^services/?$ /service [L,R=301,NC]
 RewriteRule ^services/([a-zA-Z0-9_-]+)/?$ /service/$1 [L,R=301,NC]
 
-# Serve /service and /blog hubs cleanly before directory matching
+# Serve /service, /blog, and /proof hubs cleanly before directory matching
 RewriteRule ^service/?$ /service.html [L,NC]
 RewriteRule ^blog/?$ /blog.html [L,NC]
 RewriteRule ^proof/?$ /results.html [L,NC]

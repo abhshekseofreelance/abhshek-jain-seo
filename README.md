@@ -1,23 +1,13 @@
-# Abhishek Jain — Freelance SEO & Digital Marketing Portfolio
+# Abhishek Jain — SEO & AI Search Consultant (`abhishek-jain-seo.vercel.app`)
 
-Multi-page, responsive portfolio website featuring dedicated service pages, interactive proof filtering, full-resolution analytics lightbox previews, JSON-LD schema markup, and an interactive WhatsApp/Email audit request builder.
+Clean, responsive static website built for fast loading, mobile usability, local Delhi SEO, and AI Overview (AEO/GEO) visibility.
 
-## Included Pages & Folders
-- `index.html` — Main overview, verified headline KPIs, services grid, featured proof screenshots, workflow, packages & FAQ
-- `services.html` — Full services hub & engagement comparison matrix
-- `services/technical-seo.html` — Technical SEO & Site Audits
-- `services/local-seo.html` — Local SEO & Google Business Profile Growth
-- `services/on-page-content-seo.html` — On-Page, Content & Off-Page SEO
-- `services/ai-search-aeo-geo.html` — AI Search Optimization (AEO & GEO)
-- `services/paid-ads-social.html` — Google Ads, Meta Ads & Social Media Growth
-- `results.html` — Filterable gallery of all 14 verified analytics screenshots
-- `about.html` — 4-step workflow & 14-tool tech stack
-- `contact.html` — Interactive Free 15-Min SEO Audit builder & direct contact channels
-- `assets/style.css` & `assets/app.js` — Responsive styling, dropdowns, filter tabs, lightbox & form logic
-- `images/` — All 14 verified GSC, GA4, GBP & Generative AI screenshots
-- `vercel.json`, `sitemap.xml`, `robots.txt` — Clean URLs & search engine indexing files
+## Automatic Sync System
+Every time you add, edit, or remove an HTML page (including new posts inside `blog/`), `scripts/build-site.js` runs automatically on Vercel deploy (and via GitHub Actions if enabled) to regenerate:
+- `sitemap.xml` — All clean canonical URLs
+- `blog.html` — Blog hub cards & category filters
+- `.htaccess` — HTTPS enforcement, clean URLs & 301 redirects
 
-## How to Upload to GitHub & Deploy on Vercel
-1. Unzip this folder on your computer.
-2. Open your GitHub repository (`abhshekseofreelance/abhshek-seo-portfolio`), click **Add file -> Upload files**, and drag all extracted files and folders (`index.html`, `services.html`, `results.html`, `about.html`, `contact.html`, `assets/`, `images/`, `services/`, `vercel.json`, `robots.txt`, `sitemap.xml`) into the upload box.
-3. Click **Commit changes**, then click **Deploy** in Vercel.
+## Adding a New Location Blog
+1. Drop a new `.html` article inside `blog/` (for example, `blog/best-seo-freelancer-in-noida.html`) using the same structure as `blog/best-seo-freelancer-in-delhi.html`.
+2. Commit to `main`. Vercel automatically updates `/blog`, `/sitemap.xml`, and `.htaccess` during deployment.
