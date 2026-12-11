@@ -1,0 +1,31 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node scripts/build-site.js",
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/services",
+      "destination": "/service",
+      "permanent": true
+    },
+    {
+      "source": "/services/:slug",
+      "destination": "/service/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/best-seo-freelancer-in-delhi",
+      "destination": "/blog/best-seo-freelancer-in-delhi",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/proof",
+      "destination": "/results"
+    }
+  ]
+}
