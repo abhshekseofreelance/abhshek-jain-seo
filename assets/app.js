@@ -36,7 +36,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Analytics Screenshot Lightbox
+  // 3. Proof Carousel Controls
+  document.querySelectorAll('[data-carousel-target]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-carousel-target');
+      const dir = Number(btn.getAttribute('data-carousel-dir') || 1);
+      const track = document.getElementById(id);
+      if (track) {
+        track.scrollBy({ left: dir * 450, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // 4. Analytics Screenshot Lightbox
   const lightbox = document.getElementById('shotLightbox');
   const lbImg = document.getElementById('lbImg');
   const lbTitle = document.getElementById('lbTitle');
@@ -68,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Contact Page Free Audit Builder
+  // 5. Contact Page Free Audit Builder
   const auditForm = document.getElementById('auditRequestForm');
   if (auditForm) {
     const buildSummary = () => {
@@ -103,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 5. Blog Sidebar Enquiry Form
+  // 6. Blog Sidebar Enquiry Form
   const blogSidebarForm = document.getElementById('blogSidebarForm');
   if (blogSidebarForm) {
     const articleTitle = document.body.getAttribute('data-article-title') || document.title;

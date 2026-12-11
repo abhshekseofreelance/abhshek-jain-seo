@@ -49,7 +49,8 @@ function toCleanRoute(relHtml) {
 
 function getPriority(route) {
   if (route === "/") return "1.0";
-  if (route === "/blog") return "0.95";
+  if (route.startsWith("/seo-expert-in-")) return "0.95";
+  if (route === "/blog" || route === "/pricing") return "0.9";
   if (route.startsWith("/blog/")) return "0.9";
   if (route === "/service" || route === "/results" || route === "/contact") return "0.85";
   if (route.startsWith("/service/")) return "0.8";
