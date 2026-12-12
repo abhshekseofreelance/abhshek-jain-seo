@@ -7,30 +7,54 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/services",
-      "destination": "/service",
+      "source": "/service",
+      "destination": "/services",
       "permanent": true
     },
     {
-      "source": "/services/:slug",
-      "destination": "/service/:slug",
+      "source": "/service/on-page-content-seo",
+      "destination": "/services/on-page-seo",
+      "permanent": true
+    },
+    {
+      "source": "/service/ai-search-aeo-geo",
+      "destination": "/services/ai-search-optimisation",
+      "permanent": true
+    },
+    {
+      "source": "/service/:slug",
+      "destination": "/services/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/results",
+      "destination": "/case-studies",
+      "permanent": true
+    },
+    {
+      "source": "/proof",
+      "destination": "/case-studies",
       "permanent": true
     },
     {
       "source": "/pricing",
-      "destination": "/contact",
+      "destination": "/free-seo-audit",
+      "permanent": true
+    },
+    {
+      "source": "/international-seo-consultant",
+      "destination": "/locations",
+      "permanent": true
+    },
+    {
+      "source": "/seo-expert-in-:city",
+      "destination": "/locations/:city",
       "permanent": true
     },
     {
       "source": "/best-seo-freelancer-in-delhi",
       "destination": "/blog/best-seo-freelancer-in-delhi",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/proof",
-      "destination": "/results"
     }
   ]
 }
