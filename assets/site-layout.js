@@ -1,7 +1,7 @@
 (function () {
   const SITE_CONFIG = {
-    siteName: "Abhishek Jain",
-    tagline: "SEO & AI Search Consultant",
+    siteName: "Abhishek Jain SEO",
+    tagline: "Technical & Local SEO Consultant",
     siteUrl: "https://abhishek-jain-seo.vercel.app",
     phoneDisplay: "+91 98737 76693",
     phoneHref: "tel:+919873776693",
