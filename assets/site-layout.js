@@ -11,56 +11,21 @@
     location: "Delhi, India",
     logoSrc: "/images/logo.png",
     faviconHref: "/images/favicon.png",
-    googleSiteVerification: "gb8zI1pXaGFLtMHu4K84HN53Yynrc1VwxJXQn6mF-Ic",
-    ga4MeasurementId: ""
+    googleSiteVerification: "gb8zI1pXaGFLtMHu4K84HN53Yynrc1VwxJXQn6mF-Ic"
   };
 
   window.SITE_CONFIG = SITE_CONFIG;
 
-  const head = document.head;
-  if (head) {
-    if (!head.querySelector('link[rel="icon"]')) {
-      const iconLink = document.createElement("link");
-      iconLink.rel = "icon";
-      iconLink.type = "image/png";
-      iconLink.href = SITE_CONFIG.faviconHref;
-      head.appendChild(iconLink);
-    }
-
-    if (SITE_CONFIG.googleSiteVerification && !head.querySelector('meta[name="google-site-verification"]')) {
-      const gscMeta = document.createElement("meta");
-      gscMeta.name = "google-site-verification";
-      gscMeta.content = SITE_CONFIG.googleSiteVerification;
-      head.appendChild(gscMeta);
-    }
-
-    if (SITE_CONFIG.ga4MeasurementId && SITE_CONFIG.ga4MeasurementId !== "G-XXXXXXXXXX") {
-      const gaScript = document.createElement("script");
-      gaScript.async = true;
-      gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(SITE_CONFIG.ga4MeasurementId)}`;
-      head.appendChild(gaScript);
-
-      const gaInline = document.createElement("script");
-      gaInline.textContent = `
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', '${SITE_CONFIG.ga4MeasurementId}');
-      `;
-      head.appendChild(gaInline);
-    }
-  }
-
   const path = (window.location.pathname || "/").replace(/\/+$/, "") || "/";
-  const isServices = path.startsWith("/service");
-  const isLocations = path === "/locations" || path.startsWith("/seo-expert-in-") || path === "/international-seo-consultant";
+  const isServices = path.startsWith("/services");
+  const isIndustries = path.startsWith("/industries");
+  const isCases = path.startsWith("/case-studies");
+  const isAgencies = path.startsWith("/white-label");
   const isBlog = path.startsWith("/blog");
-  const isResults = path === "/results" || path === "/results.html" || path === "/proof";
-  const isAbout = path === "/about" || path === "/about.html";
-  const isContact = path === "/contact" || path === "/contact.html";
+  const isAbout = path === "/about";
 
   const waAuditUrl = `${SITE_CONFIG.whatsappBase}?text=${encodeURIComponent(
-    "Hi Abhishek, I'd like to discuss SEO & a custom quote for my website."
+    "Hi Abhishek, I'd like to request a Free 15-Minute SEO Audit and custom quote for my website."
   )}`;
 
   const headerHtml = `
@@ -76,150 +41,303 @@
       </a>
 
       <nav class="nav-menu" aria-label="Primary Navigation">
+        <!-- SERVICES MEGA MENU -->
         <div class="nav-dropdown">
-          <a href="/service" class="dropdown-trigger ${isServices ? "active" : ""}">Services &#9662;</a>
-          <div class="dropdown-panel" role="menu">
-            <a href="/service" class="dropdown-item">
-              <strong>All SEO Services</strong>
-              <span>Overview &amp; custom engagement models</span>
-            </a>
-            <div class="dropdown-divider"></div>
-            <a href="/service/local-seo" class="dropdown-item">
-              <strong>Local SEO &amp; Google Maps</strong>
-              <span>GBP optimization, citations &amp; map calls</span>
-            </a>
-            <a href="/service/technical-seo" class="dropdown-item">
-              <strong>Technical SEO &amp; Audits</strong>
-              <span>Crawling, indexing, speed &amp; schema</span>
-            </a>
-            <a href="/service/on-page-content-seo" class="dropdown-item">
-              <strong>On-Page &amp; Content SEO</strong>
-              <span>Keyword intent, CTR &amp; clean authority</span>
-            </a>
-            <a href="/service/ai-search-aeo-geo" class="dropdown-item">
-              <strong>AI Search (AEO &amp; GEO)</strong>
-              <span>Google AI Overviews &amp; entity signals</span>
-            </a>
-            <a href="/service/paid-ads-social" class="dropdown-item">
-              <strong>Google &amp; Meta Ads</strong>
-              <span>Search PPC, social funnels &amp; GA4 tracking</span>
-            </a>
+          <a href="/services" class="dropdown-trigger ${isServices ? "active" : ""}">Services &#9662;</a>
+          <div class="mega-panel mega-services" role="menu">
+            <div class="mega-cols-4">
+              <div>
+                <div class="mega-col-title">E-Commerce SEO</div>
+                <a href="/services/ecommerce-seo" class="mega-link">
+                  <strong>E-commerce SEO</strong>
+                  <span>Category, product pages &amp; store architecture</span>
+                </a>
+                <a href="/services/shopify-seo" class="mega-link">
+                  <strong>Shopify SEO</strong>
+                  <span>Duplicate URLs, collections &amp; theme speed</span>
+                </a>
+                <a href="/services/woocommerce-seo" class="mega-link">
+                  <strong>WooCommerce SEO</strong>
+                  <span>WordPress store crawl &amp; speed fixes</span>
+                </a>
+              </div>
+              <div>
+                <div class="mega-col-title">Technical &amp; Recovery</div>
+                <a href="/services/seo-audit" class="mega-link">
+                  <strong>SEO Audit</strong>
+                  <span>Manual review with prioritised fix list</span>
+                </a>
+                <a href="/services/traffic-drop-recovery" class="mega-link">
+                  <strong>Traffic Drop Recovery</strong>
+                  <span>Diagnose &amp; recover after Google updates</span>
+                </a>
+                <a href="/services/technical-seo" class="mega-link">
+                  <strong>Technical SEO</strong>
+                  <span>Crawling, indexing, canonicals &amp; schema</span>
+                </a>
+                <a href="/services/core-web-vitals" class="mega-link">
+                  <strong>Core Web Vitals</strong>
+                  <span>Faster mobile LCP, INP &amp; CLS templates</span>
+                </a>
+                <a href="/services/seo-migration" class="mega-link">
+                  <strong>SEO Migration</strong>
+                  <span>Redesign or replatform without losing traffic</span>
+                </a>
+              </div>
+              <div>
+                <div class="mega-col-title">AI Search &amp; Growth</div>
+                <a href="/services/ai-search-optimisation" class="mega-link">
+                  <strong>AI Search Optimisation</strong>
+                  <span>Google AI Overviews, ChatGPT &amp; Gemini (AEO/GEO)</span>
+                </a>
+                <a href="/services/content-strategy" class="mega-link">
+                  <strong>Content Strategy</strong>
+                  <span>Topic clusters &amp; briefs that support money pages</span>
+                </a>
+                <a href="/services/paid-ads-social" class="mega-link">
+                  <strong>Google &amp; Meta Ads</strong>
+                  <span>High-intent PPC &amp; GA4 conversion tracking</span>
+                </a>
+              </div>
+              <div>
+                <div class="mega-col-title">Local SEO</div>
+                <a href="/services/local-seo" class="mega-link">
+                  <strong>Local SEO</strong>
+                  <span>Google Map Pack &amp; service-area pages</span>
+                </a>
+                <a href="/services/google-business-profile" class="mega-link">
+                  <strong>Google Business Profile</strong>
+                  <span>Profile tuning, posts, reviews &amp; calls</span>
+                </a>
+                <a href="/services/on-page-seo" class="mega-link">
+                  <strong>On-Page SEO</strong>
+                  <span>Intent mapping, headings, CTR &amp; links</span>
+                </a>
+                <a href="/services/off-page-seo" class="mega-link">
+                  <strong>Off-Page SEO</strong>
+                  <span>Clean citations, white-hat links &amp; entities</span>
+                </a>
+              </div>
+            </div>
+            <div class="mega-footer">
+              <span>Not sure where to start? Every engagement begins with a manual SEO audit.</span>
+              <a href="/services">View all 15 services &rarr;</a>
+            </div>
           </div>
         </div>
 
-        <a href="/results" class="${isResults ? "active" : ""}">Results</a>
-
+        <!-- INDUSTRIES MEGA MENU -->
         <div class="nav-dropdown">
-          <a href="/locations" class="dropdown-trigger ${isLocations ? "active" : ""}">Locations &#9662;</a>
-          <div class="dropdown-panel dropdown-panel-wide" role="menu">
-            <a href="/locations" class="dropdown-item">
-              <strong>All India &amp; Worldwide Directory (20+ Markets)</strong>
-              <span>Search every Indian city &amp; international region covered</span>
-            </a>
-            <div class="dropdown-divider"></div>
-            <div class="dropdown-group-title">National &amp; Global</div>
-            <div class="dropdown-grid-2">
-              <a href="/seo-expert-in-india" class="dropdown-item">
-                <strong>SEO Expert in India</strong>
-                <span>Pan-India B2B, D2C &amp; Local</span>
-              </a>
-              <a href="/international-seo-consultant" class="dropdown-item">
-                <strong>Worldwide / Global SEO</strong>
-                <span>USA, UK, UAE, CA, AU &amp; Global</span>
-              </a>
+          <a href="/industries" class="dropdown-trigger ${isIndustries ? "active" : ""}">Industries &#9662;</a>
+          <div class="mega-panel mega-industries" role="menu">
+            <div class="mega-cols-2">
+              <div>
+                <div class="mega-col-title">Online Stores &amp; B2B</div>
+                <a href="/industries/fashion-apparel" class="mega-link">
+                  <strong>Fashion &amp; Apparel</strong>
+                  <span>Size/color filters &amp; seasonal collections</span>
+                </a>
+                <a href="/industries/beauty-skincare" class="mega-link">
+                  <strong>Beauty &amp; Skincare</strong>
+                  <span>Ingredient hubs, concerns &amp; D2C guides</span>
+                </a>
+                <a href="/industries/health-wellness" class="mega-link">
+                  <strong>Health &amp; Wellness</strong>
+                  <span>E-E-A-T trust signals &amp; careful claims</span>
+                </a>
+                <a href="/industries/electronics-smart-home" class="mega-link">
+                  <strong>Electronics &amp; Smart Home</strong>
+                  <span>Spec tables, lighting &amp; automation niches</span>
+                </a>
+                <a href="/industries/manufacturing-b2b" class="mega-link">
+                  <strong>Manufacturing &amp; B2B</strong>
+                  <span>Catalog indexing &amp; direct RFQ capture</span>
+                </a>
+              </div>
+              <div>
+                <div class="mega-col-title">Local &amp; Service Businesses</div>
+                <a href="/industries/clinics-dental" class="mega-link">
+                  <strong>Clinics &amp; Dental</strong>
+                  <span>Treatment pages, Map Pack &amp; patient reviews</span>
+                </a>
+                <a href="/industries/home-improvement" class="mega-link">
+                  <strong>Home Improvement &amp; Interiors</strong>
+                  <span>Service-area pages &amp; quote-ready calls</span>
+                </a>
+                <a href="/industries/real-estate" class="mega-link">
+                  <strong>Real Estate</strong>
+                  <span>Suburb/corridor pages &amp; buyer visibility</span>
+                </a>
+                <a href="/industries/ndis-providers" class="mega-link">
+                  <strong>NDIS &amp; Care Providers</strong>
+                  <span>SIL, SDA, suburb pages &amp; compliant reviews</span>
+                </a>
+              </div>
             </div>
-            <div class="dropdown-divider"></div>
-            <div class="dropdown-group-title">Major Indian Cities</div>
-            <div class="dropdown-grid-3">
-              <a href="/seo-expert-in-delhi" class="dropdown-item"><strong>Delhi</strong></a>
-              <a href="/seo-expert-in-mumbai" class="dropdown-item"><strong>Mumbai</strong></a>
-              <a href="/seo-expert-in-bangalore" class="dropdown-item"><strong>Bangalore</strong></a>
-              <a href="/seo-expert-in-hyderabad" class="dropdown-item"><strong>Hyderabad</strong></a>
-              <a href="/seo-expert-in-noida" class="dropdown-item"><strong>Noida</strong></a>
-              <a href="/seo-expert-in-gurgaon" class="dropdown-item"><strong>Gurgaon</strong></a>
-              <a href="/seo-expert-in-pune" class="dropdown-item"><strong>Pune</strong></a>
-              <a href="/seo-expert-in-chennai" class="dropdown-item"><strong>Chennai</strong></a>
-              <a href="/seo-expert-in-kolkata" class="dropdown-item"><strong>Kolkata</strong></a>
-              <a href="/seo-expert-in-ahmedabad" class="dropdown-item"><strong>Ahmedabad</strong></a>
-              <a href="/seo-expert-in-jaipur" class="dropdown-item"><strong>Jaipur</strong></a>
-              <a href="/seo-expert-in-ghaziabad" class="dropdown-item"><strong>Ghaziabad</strong></a>
-              <a href="/seo-expert-in-chandigarh" class="dropdown-item"><strong>Chandigarh</strong></a>
-              <a href="/seo-expert-in-lucknow" class="dropdown-item"><strong>Lucknow</strong></a>
-              <a href="/seo-expert-in-indore" class="dropdown-item"><strong>Indore</strong></a>
-              <a href="/seo-expert-in-surat" class="dropdown-item"><strong>Surat</strong></a>
-              <a href="/seo-expert-in-kochi" class="dropdown-item"><strong>Kochi</strong></a>
-              <a href="/seo-expert-in-faridabad" class="dropdown-item"><strong>Faridabad</strong></a>
+            <div class="mega-footer">
+              <span>SEO built around how your specific buyers search and convert.</span>
+              <a href="/industries">All industries &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CASE STUDIES MEGA MENU -->
+        <div class="nav-dropdown">
+          <a href="/case-studies" class="dropdown-trigger ${isCases ? "active" : ""}">Case Studies &#9662;</a>
+          <div class="mega-panel mega-cases" role="menu">
+            <div class="mega-cols-2">
+              <div>
+                <div class="mega-col-title">Local &amp; Organic Proof</div>
+                <a href="/case-studies/local-gbp-growth" class="mega-link">
+                  <strong>Local Service Brand (GBP)</strong>
+                  <span>4,247 actions (+149% YoY) &amp; 1,284 calls</span>
+                </a>
+                <a href="/case-studies/organic-click-scale" class="mega-link">
+                  <strong>Commercial Organic Scale</strong>
+                  <span>54.2K clicks (11x scale) at 9.1% CTR</span>
+                </a>
+              </div>
+              <div>
+                <div class="mega-col-title">Niche &amp; B2B Growth</div>
+                <a href="/case-studies/home-automation-growth" class="mega-link">
+                  <strong>Smart Home &amp; Automation</strong>
+                  <span>+1,107% GA4 user surge &amp; +956% sessions</span>
+                </a>
+                <a href="/case-studies/b2b-manufacturing-seo" class="mega-link">
+                  <strong>B2B Manufacturing &amp; AI</strong>
+                  <span>3.3K users / 17K events &amp; 214K AI impr.</span>
+                </a>
+              </div>
+            </div>
+            <div class="mega-footer">
+              <span>Inspect all 23 NDA-verified GSC, GA4 &amp; Google Business Profile screenshots.</span>
+              <a href="/case-studies">All case studies &amp; proof &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOR AGENCIES MEGA MENU -->
+        <div class="nav-dropdown">
+          <a href="/white-label-seo" class="dropdown-trigger ${isAgencies ? "active" : ""}">For Agencies &#9662;</a>
+          <div class="mega-panel mega-agencies" role="menu">
+            <div class="mega-cols-2">
+              <div>
+                <div class="mega-col-title">White-Label SEO</div>
+                <a href="/white-label-seo" class="mega-link">
+                  <strong>White-Label SEO</strong>
+                  <span>Unbranded SEO delivered under your agency name</span>
+                </a>
+                <a href="/white-label-ecommerce-seo" class="mega-link">
+                  <strong>White-Label E-commerce SEO</strong>
+                  <span>Shopify, WooCommerce &amp; catalog delivery</span>
+                </a>
+                <a href="/white-label-local-seo" class="mega-link">
+                  <strong>White-Label Local SEO</strong>
+                  <span>GBP, citations &amp; location pages for clients</span>
+                </a>
+              </div>
+              <div>
+                <div class="mega-col-title">How Partnering Works</div>
+                <a href="/white-label-seo#partner-process" class="mega-link">
+                  <strong>4-Step Partner Process</strong>
+                  <span>Brief, audit, monthly execution &amp; work log</span>
+                </a>
+                <a href="/white-label-seo#unbranded-nda" class="mega-link">
+                  <strong>Unbranded Reports &amp; NDA</strong>
+                  <span>Your logo, your client relationship, zero outreach</span>
+                </a>
+                <a href="/contact" class="mega-link">
+                  <strong>Partner Custom Quotes</strong>
+                  <span>Per project or monthly retainer per client</span>
+                </a>
+              </div>
+            </div>
+            <div class="mega-footer">
+              <span>Run an agency? You keep the client. I do the SEO behind your brand.</span>
+              <a href="/white-label-seo">Become a partner &rarr;</a>
             </div>
           </div>
         </div>
 
         <a href="/blog" class="${isBlog ? "active" : ""}">Blog</a>
         <a href="/about" class="${isAbout ? "active" : ""}">About</a>
-        <a href="/contact" class="${isContact ? "active" : ""}">Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="${SITE_CONFIG.phoneHref}" class="nav-phone">${SITE_CONFIG.phoneDisplay}</a>
-        <a href="/contact" class="btn btn-primary btn-sm">Free Audit</a>
+        <a href="/free-seo-audit" class="btn btn-primary btn-sm">Free SEO Audit &rarr;</a>
         <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Open Navigation Menu" aria-expanded="false">&#9776;</button>
       </div>
     </div>
 
+    <!-- MOBILE DRAWER -->
     <div class="mobile-drawer" id="mobileDrawer">
       <div class="mobile-drawer-group">
         <a href="/">Home</a>
-        <a href="/results">Verified Results (23)</a>
         <a href="/blog">Blog</a>
-        <a href="/about">About &amp; Process</a>
-        <a href="/contact">Contact / Custom Quote</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
       </div>
 
       <div class="mobile-drawer-group">
         <button type="button" class="mobile-acc-btn" data-mobile-acc="mobServices">
-          <span>SEO Services</span><span>&#9662;</span>
+          <span>Services (15)</span><span>&#9662;</span>
         </button>
         <div class="mobile-acc-panel" id="mobServices">
-          <a href="/service" class="sub-link">All SEO Services</a>
-          <a href="/service/local-seo" class="sub-link">Local SEO &amp; Google Maps</a>
-          <a href="/service/technical-seo" class="sub-link">Technical SEO &amp; Audits</a>
-          <a href="/service/on-page-content-seo" class="sub-link">On-Page &amp; Content SEO</a>
-          <a href="/service/ai-search-aeo-geo" class="sub-link">AI Search (AEO &amp; GEO)</a>
-          <a href="/service/paid-ads-social" class="sub-link">Google &amp; Meta Ads</a>
+          <a href="/services" class="sub-link">All SEO Services</a>
+          <a href="/services/ecommerce-seo" class="sub-link">E-commerce SEO</a>
+          <a href="/services/shopify-seo" class="sub-link">Shopify SEO</a>
+          <a href="/services/woocommerce-seo" class="sub-link">WooCommerce SEO</a>
+          <a href="/services/seo-audit" class="sub-link">SEO Audit</a>
+          <a href="/services/traffic-drop-recovery" class="sub-link">Traffic Drop Recovery</a>
+          <a href="/services/technical-seo" class="sub-link">Technical SEO</a>
+          <a href="/services/core-web-vitals" class="sub-link">Core Web Vitals</a>
+          <a href="/services/seo-migration" class="sub-link">SEO Migration</a>
+          <a href="/services/ai-search-optimisation" class="sub-link">AI Search Optimisation (AEO/GEO)</a>
+          <a href="/services/content-strategy" class="sub-link">Content Strategy</a>
+          <a href="/services/local-seo" class="sub-link">Local SEO</a>
+          <a href="/services/google-business-profile" class="sub-link">Google Business Profile</a>
+          <a href="/services/on-page-seo" class="sub-link">On-Page SEO</a>
+          <a href="/services/off-page-seo" class="sub-link">Off-Page SEO</a>
+          <a href="/services/paid-ads-social" class="sub-link">Google &amp; Meta Ads</a>
         </div>
       </div>
 
       <div class="mobile-drawer-group">
-        <button type="button" class="mobile-acc-btn" data-mobile-acc="mobLocations">
-          <span>India &amp; Global Locations</span><span>&#9662;</span>
+        <button type="button" class="mobile-acc-btn" data-mobile-acc="mobIndustries">
+          <span>Industries</span><span>&#9662;</span>
         </button>
-        <div class="mobile-acc-panel" id="mobLocations">
-          <a href="/locations" class="sub-link">All Locations Directory</a>
-          <a href="/seo-expert-in-india" class="sub-link">SEO Expert in India</a>
-          <a href="/international-seo-consultant" class="sub-link">Worldwide / Global SEO</a>
-          <a href="/seo-expert-in-delhi" class="sub-link">Delhi</a>
-          <a href="/seo-expert-in-mumbai" class="sub-link">Mumbai</a>
-          <a href="/seo-expert-in-bangalore" class="sub-link">Bangalore</a>
-          <a href="/seo-expert-in-hyderabad" class="sub-link">Hyderabad</a>
-          <a href="/seo-expert-in-noida" class="sub-link">Noida</a>
-          <a href="/seo-expert-in-gurgaon" class="sub-link">Gurgaon</a>
-          <a href="/seo-expert-in-pune" class="sub-link">Pune</a>
-          <a href="/seo-expert-in-chennai" class="sub-link">Chennai</a>
-          <a href="/seo-expert-in-kolkata" class="sub-link">Kolkata</a>
-          <a href="/seo-expert-in-ahmedabad" class="sub-link">Ahmedabad</a>
-          <a href="/seo-expert-in-jaipur" class="sub-link">Jaipur</a>
-          <a href="/seo-expert-in-chandigarh" class="sub-link">Chandigarh</a>
-          <a href="/seo-expert-in-lucknow" class="sub-link">Lucknow</a>
-          <a href="/seo-expert-in-indore" class="sub-link">Indore</a>
-          <a href="/seo-expert-in-surat" class="sub-link">Surat</a>
-          <a href="/seo-expert-in-kochi" class="sub-link">Kochi</a>
-          <a href="/seo-expert-in-ghaziabad" class="sub-link">Ghaziabad</a>
-          <a href="/seo-expert-in-faridabad" class="sub-link">Faridabad</a>
+        <div class="mobile-acc-panel" id="mobIndustries">
+          <a href="/industries" class="sub-link">All Industries</a>
+          <a href="/industries/fashion-apparel" class="sub-link">Fashion &amp; Apparel</a>
+          <a href="/industries/beauty-skincare" class="sub-link">Beauty &amp; Skincare</a>
+          <a href="/industries/health-wellness" class="sub-link">Health &amp; Wellness</a>
+          <a href="/industries/electronics-smart-home" class="sub-link">Electronics &amp; Smart Home</a>
+          <a href="/industries/manufacturing-b2b" class="sub-link">Manufacturing &amp; B2B</a>
+          <a href="/industries/clinics-dental" class="sub-link">Clinics &amp; Dental</a>
+          <a href="/industries/home-improvement" class="sub-link">Home Improvement</a>
+          <a href="/industries/real-estate" class="sub-link">Real Estate</a>
+          <a href="/industries/ndis-providers" class="sub-link">NDIS &amp; Care Providers</a>
+        </div>
+      </div>
+
+      <div class="mobile-drawer-group">
+        <button type="button" class="mobile-acc-btn" data-mobile-acc="mobCases">
+          <span>Case Studies &amp; Agencies</span><span>&#9662;</span>
+        </button>
+        <div class="mobile-acc-panel" id="mobCases">
+          <a href="/case-studies" class="sub-link">All Case Studies &amp; 23 Dashboards</a>
+          <a href="/case-studies/local-gbp-growth" class="sub-link">Local GBP Growth (+149%)</a>
+          <a href="/case-studies/organic-click-scale" class="sub-link">Organic Click Scale (54.2K)</a>
+          <a href="/case-studies/home-automation-growth" class="sub-link">Smart Home (+1,107% Users)</a>
+          <a href="/case-studies/b2b-manufacturing-seo" class="sub-link">B2B Manufacturing &amp; AI</a>
+          <a href="/white-label-seo" class="sub-link">White-Label SEO for Agencies</a>
+          <a href="/locations" class="sub-link">Locations (India &amp; Global)</a>
         </div>
       </div>
 
       <div class="mobile-drawer-cta">
         <a href="${SITE_CONFIG.phoneHref}" class="btn btn-outline btn-sm">Call Now</a>
-        <a href="/contact" class="btn btn-primary btn-sm">Request Quote</a>
+        <a href="/free-seo-audit" class="btn btn-primary btn-sm">Free SEO Audit</a>
       </div>
     </div>
   </header>`;
@@ -227,7 +345,7 @@
   const footerHtml = `
   <footer data-shared-footer="true">
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-grid-6">
         <div class="footer-col">
           <a href="/" class="brand" style="color: #fff; margin-bottom: 12px;">
             <img src="${SITE_CONFIG.logoSrc}" alt="Abhishek Jain SEO logo" class="brand-logo-img" width="38" height="38" />
@@ -236,56 +354,92 @@
               <span class="brand-sub">${SITE_CONFIG.tagline}</span>
             </span>
           </a>
-          <p style="max-width: 300px; line-height: 1.65;">
-            Independent Technical SEO, Local Search, Google Business Profile, and AI Search (AEO/GEO) consultant based in ${SITE_CONFIG.location}, serving businesses across India and worldwide.
+          <p style="line-height: 1.65; margin-bottom: 14px;">
+            Turning search into measurable leads &amp; revenue. Technical SEO, E-commerce SEO, Google Maps, and AI Search (AEO/GEO) for businesses across India and worldwide.
           </p>
+          <a href="/free-seo-audit" style="color: #34d399; font-weight: 700; font-size: 0.85rem;">Request a free SEO audit &rarr;</a>
         </div>
 
         <div class="footer-col">
-          <h4>Services</h4>
+          <h4>SEO Services</h4>
           <ul>
-            <li><a href="/service/local-seo">Local SEO &amp; Google Maps</a></li>
-            <li><a href="/service/technical-seo">Technical SEO &amp; Audits</a></li>
-            <li><a href="/service/on-page-content-seo">On-Page &amp; Content SEO</a></li>
-            <li><a href="/service/ai-search-aeo-geo">AI Search (AEO &amp; GEO)</a></li>
-            <li><a href="/service/paid-ads-social">Google &amp; Meta Ads</a></li>
+            <li><a href="/services/ecommerce-seo">E-commerce SEO</a></li>
+            <li><a href="/services/shopify-seo">Shopify SEO</a></li>
+            <li><a href="/services/seo-audit">SEO Audit</a></li>
+            <li><a href="/services/ai-search-optimisation">AI Search (AEO/GEO)</a></li>
+            <li><a href="/services/technical-seo">Technical SEO</a></li>
+            <li><a href="/services/local-seo">Local SEO</a></li>
+            <li><a href="/services">All 15 services</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>India &amp; Global Markets</h4>
+          <h4>Industries</h4>
           <ul>
-            <li><a href="/seo-expert-in-india">SEO Expert in India</a> &middot; <a href="/international-seo-consultant">Worldwide</a></li>
-            <li><a href="/seo-expert-in-delhi">Delhi</a> &middot; <a href="/seo-expert-in-noida">Noida</a> &middot; <a href="/seo-expert-in-gurgaon">Gurgaon</a></li>
-            <li><a href="/seo-expert-in-mumbai">Mumbai</a> &middot; <a href="/seo-expert-in-bangalore">Bangalore</a> &middot; <a href="/seo-expert-in-pune">Pune</a></li>
-            <li><a href="/seo-expert-in-hyderabad">Hyderabad</a> &middot; <a href="/seo-expert-in-chennai">Chennai</a> &middot; <a href="/seo-expert-in-kolkata">Kolkata</a></li>
-            <li><a href="/seo-expert-in-ahmedabad">Ahmedabad</a> &middot; <a href="/seo-expert-in-jaipur">Jaipur</a> &middot; <a href="/seo-expert-in-surat">Surat</a></li>
-            <li><a href="/locations">View All 20 Locations &rarr;</a></li>
+            <li><a href="/industries/fashion-apparel">Fashion &amp; Apparel</a></li>
+            <li><a href="/industries/beauty-skincare">Beauty &amp; Skincare</a></li>
+            <li><a href="/industries/health-wellness">Health &amp; Wellness</a></li>
+            <li><a href="/industries/electronics-smart-home">Electronics &amp; Smart Home</a></li>
+            <li><a href="/industries/manufacturing-b2b">Manufacturing &amp; B2B</a></li>
+            <li><a href="/industries/clinics-dental">Clinics &amp; Dental</a></li>
+            <li><a href="/industries/home-improvement">Home Improvement</a></li>
+            <li><a href="/industries/real-estate">Real Estate</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Direct Contact</h4>
+          <h4>Explore &amp; Agencies</h4>
           <ul>
+            <li><a href="/about">About</a></li>
+            <li><a href="/case-studies">Case Studies (23 Proof)</a></li>
+            <li><a href="/blog">Blog &amp; SEO Guides</a></li>
+            <li><a href="/free-seo-audit">Free SEO Audit</a></li>
+            <li><a href="/white-label-seo">White-Label SEO</a></li>
+            <li><a href="/white-label-ecommerce-seo">White-Label E-commerce</a></li>
+            <li><a href="/white-label-local-seo">White-Label Local SEO</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Markets Served</h4>
+          <ul>
+            <li><a href="/locations/india">India (Pan-India)</a></li>
+            <li><a href="/locations/delhi">Delhi NCR</a></li>
+            <li><a href="/locations/united-states">United States</a></li>
+            <li><a href="/locations/united-kingdom">United Kingdom</a></li>
+            <li><a href="/locations/australia">Australia</a></li>
+            <li><a href="/locations/uae">UAE (Dubai)</a></li>
+            <li><a href="/locations">All 23 locations &rarr;</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:${SITE_CONFIG.email}">${SITE_CONFIG.email}</a></li>
             <li><a href="${SITE_CONFIG.phoneHref}">${SITE_CONFIG.phoneDisplay}</a></li>
             <li><a href="${waAuditUrl}" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></li>
-            <li><a href="mailto:${SITE_CONFIG.email}">${SITE_CONFIG.email}</a></li>
             <li><a href="${SITE_CONFIG.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
-            <li><span>India &amp; Worldwide &middot; Mon&ndash;Sun, 09:00&ndash;19:00 IST</span></li>
+            <li><a href="/contact">Contact Page</a></li>
+            <li><span>Delhi, India &middot; India, USA, UK, UAE &amp; AU</span></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; 2026 Abhishek Jain SEO. All rights reserved.</span>
-        <span>Delhi, India &amp; Remote Worldwide &middot; <a href="/results" style="color: #94a3b8;">Results</a> &middot; <a href="/contact" style="color: #94a3b8;">Request Custom Quote</a></span>
+        <span>
+          <a href="/privacy-policy" style="color: #94a3b8;">Privacy Policy</a>
+          &middot;
+          <a href="/sitemap.xml" style="color: #94a3b8;">Sitemap</a>
+        </span>
       </div>
     </div>
   </footer>
   <div class="floating-dock" aria-label="Quick Contact Actions">
     <button type="button" class="float-top" id="backToTopBtn" aria-label="Back to top">&uarr;</button>
     <a href="${waAuditUrl}" target="_blank" rel="noopener noreferrer" class="float-wa" aria-label="Chat on WhatsApp">
-      <span>WhatsApp Quote</span> &rarr;
+      <span>Free Audit on WhatsApp</span> &rarr;
     </a>
   </div>`;
 
