@@ -17,6 +17,11 @@
       "permanent": true
     },
     {
+      "source": "/pricing",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
       "source": "/best-seo-freelancer-in-delhi",
       "destination": "/blog/best-seo-freelancer-in-delhi",
       "permanent": true

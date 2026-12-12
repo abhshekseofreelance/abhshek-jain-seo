@@ -52,20 +52,19 @@
   }
 
   const path = (window.location.pathname || "/").replace(/\/+$/, "") || "/";
-  const isHome = path === "/" || path === "/index" || path === "/index.html";
   const isServices = path.startsWith("/service");
-  const isCities = path.startsWith("/seo-expert-in-");
-  const isPricing = path === "/pricing" || path === "/pricing.html";
+  const isLocations = path === "/locations" || path.startsWith("/seo-expert-in-") || path === "/international-seo-consultant";
   const isBlog = path.startsWith("/blog");
   const isResults = path === "/results" || path === "/results.html" || path === "/proof";
   const isAbout = path === "/about" || path === "/about.html";
   const isContact = path === "/contact" || path === "/contact.html";
 
   const waAuditUrl = `${SITE_CONFIG.whatsappBase}?text=${encodeURIComponent(
-    "Hi Abhishek, I'd like to book a free 15-minute SEO audit for my website."
+    "Hi Abhishek, I'd like to discuss SEO & a custom quote for my website."
   )}`;
 
   const headerHtml = `
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <header class="nav" data-shared-header="true">
     <div class="container nav-inner">
       <a href="/" class="brand" aria-label="Abhishek Jain SEO Home">
@@ -82,7 +81,7 @@
           <div class="dropdown-panel" role="menu">
             <a href="/service" class="dropdown-item">
               <strong>All SEO Services</strong>
-              <span>Overview, scope &amp; model comparison</span>
+              <span>Overview &amp; custom engagement models</span>
             </a>
             <div class="dropdown-divider"></div>
             <a href="/service/local-seo" class="dropdown-item">
@@ -111,28 +110,49 @@
         <a href="/results" class="${isResults ? "active" : ""}">Results</a>
 
         <div class="nav-dropdown">
-          <a href="/seo-expert-in-delhi" class="dropdown-trigger ${isCities ? "active" : ""}">Cities &#9662;</a>
-          <div class="dropdown-panel" role="menu">
-            <a href="/seo-expert-in-delhi" class="dropdown-item">
-              <strong>SEO Expert in Delhi</strong>
-              <span>South, Central, East, West &amp; North Delhi</span>
+          <a href="/locations" class="dropdown-trigger ${isLocations ? "active" : ""}">Locations &#9662;</a>
+          <div class="dropdown-panel dropdown-panel-wide" role="menu">
+            <a href="/locations" class="dropdown-item">
+              <strong>All India &amp; Worldwide Directory (20+ Markets)</strong>
+              <span>Search every Indian city &amp; international region covered</span>
             </a>
-            <a href="/seo-expert-in-noida" class="dropdown-item">
-              <strong>SEO Expert in Noida</strong>
-              <span>Sector 18, 62, 63, Expressway &amp; Greater Noida</span>
-            </a>
-            <a href="/seo-expert-in-gurgaon" class="dropdown-item">
-              <strong>SEO Expert in Gurgaon</strong>
-              <span>Cyber City, Golf Course Rd, DLF &amp; Sohna Rd</span>
-            </a>
-            <a href="/seo-expert-in-ghaziabad" class="dropdown-item">
-              <strong>SEO Expert in Ghaziabad</strong>
-              <span>Indirapuram, Vaishali, Vasundhara &amp; Raj Nagar</span>
-            </a>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-group-title">National &amp; Global</div>
+            <div class="dropdown-grid-2">
+              <a href="/seo-expert-in-india" class="dropdown-item">
+                <strong>SEO Expert in India</strong>
+                <span>Pan-India B2B, D2C &amp; Local</span>
+              </a>
+              <a href="/international-seo-consultant" class="dropdown-item">
+                <strong>Worldwide / Global SEO</strong>
+                <span>USA, UK, UAE, CA, AU &amp; Global</span>
+              </a>
+            </div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-group-title">Major Indian Cities</div>
+            <div class="dropdown-grid-3">
+              <a href="/seo-expert-in-delhi" class="dropdown-item"><strong>Delhi</strong></a>
+              <a href="/seo-expert-in-mumbai" class="dropdown-item"><strong>Mumbai</strong></a>
+              <a href="/seo-expert-in-bangalore" class="dropdown-item"><strong>Bangalore</strong></a>
+              <a href="/seo-expert-in-hyderabad" class="dropdown-item"><strong>Hyderabad</strong></a>
+              <a href="/seo-expert-in-noida" class="dropdown-item"><strong>Noida</strong></a>
+              <a href="/seo-expert-in-gurgaon" class="dropdown-item"><strong>Gurgaon</strong></a>
+              <a href="/seo-expert-in-pune" class="dropdown-item"><strong>Pune</strong></a>
+              <a href="/seo-expert-in-chennai" class="dropdown-item"><strong>Chennai</strong></a>
+              <a href="/seo-expert-in-kolkata" class="dropdown-item"><strong>Kolkata</strong></a>
+              <a href="/seo-expert-in-ahmedabad" class="dropdown-item"><strong>Ahmedabad</strong></a>
+              <a href="/seo-expert-in-jaipur" class="dropdown-item"><strong>Jaipur</strong></a>
+              <a href="/seo-expert-in-ghaziabad" class="dropdown-item"><strong>Ghaziabad</strong></a>
+              <a href="/seo-expert-in-chandigarh" class="dropdown-item"><strong>Chandigarh</strong></a>
+              <a href="/seo-expert-in-lucknow" class="dropdown-item"><strong>Lucknow</strong></a>
+              <a href="/seo-expert-in-indore" class="dropdown-item"><strong>Indore</strong></a>
+              <a href="/seo-expert-in-surat" class="dropdown-item"><strong>Surat</strong></a>
+              <a href="/seo-expert-in-kochi" class="dropdown-item"><strong>Kochi</strong></a>
+              <a href="/seo-expert-in-faridabad" class="dropdown-item"><strong>Faridabad</strong></a>
+            </div>
           </div>
         </div>
 
-        <a href="/pricing" class="${isPricing ? "active" : ""}">Pricing</a>
         <a href="/blog" class="${isBlog ? "active" : ""}">Blog</a>
         <a href="/about" class="${isAbout ? "active" : ""}">About</a>
         <a href="/contact" class="${isContact ? "active" : ""}">Contact</a>
@@ -140,7 +160,7 @@
 
       <div class="nav-actions">
         <a href="${SITE_CONFIG.phoneHref}" class="nav-phone">${SITE_CONFIG.phoneDisplay}</a>
-        <a href="/contact" class="btn btn-primary btn-sm">Free SEO Audit</a>
+        <a href="/contact" class="btn btn-primary btn-sm">Free Audit</a>
         <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Open Navigation Menu" aria-expanded="false">&#9776;</button>
       </div>
     </div>
@@ -148,31 +168,58 @@
     <div class="mobile-drawer" id="mobileDrawer">
       <div class="mobile-drawer-group">
         <a href="/">Home</a>
-        <a href="/results">Client Results</a>
-        <a href="/pricing">Pricing</a>
+        <a href="/results">Verified Results (23)</a>
         <a href="/blog">Blog</a>
         <a href="/about">About &amp; Process</a>
-        <a href="/contact">Contact</a>
+        <a href="/contact">Contact / Custom Quote</a>
       </div>
+
       <div class="mobile-drawer-group">
-        <div class="mobile-drawer-label">Delhi NCR Cities</div>
-        <a href="/seo-expert-in-delhi" class="sub-link">SEO Expert in Delhi</a>
-        <a href="/seo-expert-in-noida" class="sub-link">SEO Expert in Noida</a>
-        <a href="/seo-expert-in-gurgaon" class="sub-link">SEO Expert in Gurgaon</a>
-        <a href="/seo-expert-in-ghaziabad" class="sub-link">SEO Expert in Ghaziabad</a>
+        <button type="button" class="mobile-acc-btn" data-mobile-acc="mobServices">
+          <span>SEO Services</span><span>&#9662;</span>
+        </button>
+        <div class="mobile-acc-panel" id="mobServices">
+          <a href="/service" class="sub-link">All SEO Services</a>
+          <a href="/service/local-seo" class="sub-link">Local SEO &amp; Google Maps</a>
+          <a href="/service/technical-seo" class="sub-link">Technical SEO &amp; Audits</a>
+          <a href="/service/on-page-content-seo" class="sub-link">On-Page &amp; Content SEO</a>
+          <a href="/service/ai-search-aeo-geo" class="sub-link">AI Search (AEO &amp; GEO)</a>
+          <a href="/service/paid-ads-social" class="sub-link">Google &amp; Meta Ads</a>
+        </div>
       </div>
+
       <div class="mobile-drawer-group">
-        <div class="mobile-drawer-label">SEO Services</div>
-        <a href="/service" class="sub-link">All SEO Services</a>
-        <a href="/service/local-seo" class="sub-link">Local SEO &amp; Google Maps</a>
-        <a href="/service/technical-seo" class="sub-link">Technical SEO &amp; Audits</a>
-        <a href="/service/on-page-content-seo" class="sub-link">On-Page &amp; Content SEO</a>
-        <a href="/service/ai-search-aeo-geo" class="sub-link">AI Search (AEO &amp; GEO)</a>
-        <a href="/service/paid-ads-social" class="sub-link">Google &amp; Meta Ads</a>
+        <button type="button" class="mobile-acc-btn" data-mobile-acc="mobLocations">
+          <span>India &amp; Global Locations</span><span>&#9662;</span>
+        </button>
+        <div class="mobile-acc-panel" id="mobLocations">
+          <a href="/locations" class="sub-link">All Locations Directory</a>
+          <a href="/seo-expert-in-india" class="sub-link">SEO Expert in India</a>
+          <a href="/international-seo-consultant" class="sub-link">Worldwide / Global SEO</a>
+          <a href="/seo-expert-in-delhi" class="sub-link">Delhi</a>
+          <a href="/seo-expert-in-mumbai" class="sub-link">Mumbai</a>
+          <a href="/seo-expert-in-bangalore" class="sub-link">Bangalore</a>
+          <a href="/seo-expert-in-hyderabad" class="sub-link">Hyderabad</a>
+          <a href="/seo-expert-in-noida" class="sub-link">Noida</a>
+          <a href="/seo-expert-in-gurgaon" class="sub-link">Gurgaon</a>
+          <a href="/seo-expert-in-pune" class="sub-link">Pune</a>
+          <a href="/seo-expert-in-chennai" class="sub-link">Chennai</a>
+          <a href="/seo-expert-in-kolkata" class="sub-link">Kolkata</a>
+          <a href="/seo-expert-in-ahmedabad" class="sub-link">Ahmedabad</a>
+          <a href="/seo-expert-in-jaipur" class="sub-link">Jaipur</a>
+          <a href="/seo-expert-in-chandigarh" class="sub-link">Chandigarh</a>
+          <a href="/seo-expert-in-lucknow" class="sub-link">Lucknow</a>
+          <a href="/seo-expert-in-indore" class="sub-link">Indore</a>
+          <a href="/seo-expert-in-surat" class="sub-link">Surat</a>
+          <a href="/seo-expert-in-kochi" class="sub-link">Kochi</a>
+          <a href="/seo-expert-in-ghaziabad" class="sub-link">Ghaziabad</a>
+          <a href="/seo-expert-in-faridabad" class="sub-link">Faridabad</a>
+        </div>
       </div>
+
       <div class="mobile-drawer-cta">
         <a href="${SITE_CONFIG.phoneHref}" class="btn btn-outline btn-sm">Call Now</a>
-        <a href="/contact" class="btn btn-primary btn-sm">Free Audit</a>
+        <a href="/contact" class="btn btn-primary btn-sm">Request Quote</a>
       </div>
     </div>
   </header>`;
@@ -190,7 +237,7 @@
             </span>
           </a>
           <p style="max-width: 300px; line-height: 1.65;">
-            Independent Technical SEO, Local Search, Google Business Profile, and AI Search (AEO/GEO) consultant based in ${SITE_CONFIG.location}, serving Delhi NCR and remote clients worldwide.
+            Independent Technical SEO, Local Search, Google Business Profile, and AI Search (AEO/GEO) consultant based in ${SITE_CONFIG.location}, serving businesses across India and worldwide.
           </p>
         </div>
 
@@ -206,14 +253,14 @@
         </div>
 
         <div class="footer-col">
-          <h4>Cities &amp; Quick Links</h4>
+          <h4>India &amp; Global Markets</h4>
           <ul>
-            <li><a href="/seo-expert-in-delhi">SEO Expert in Delhi</a></li>
-            <li><a href="/seo-expert-in-noida">SEO Expert in Noida</a></li>
-            <li><a href="/seo-expert-in-gurgaon">SEO Expert in Gurgaon</a></li>
-            <li><a href="/seo-expert-in-ghaziabad">SEO Expert in Ghaziabad</a></li>
-            <li><a href="/pricing">Transparent Pricing</a></li>
-            <li><a href="/results">Verified Results</a></li>
+            <li><a href="/seo-expert-in-india">SEO Expert in India</a> &middot; <a href="/international-seo-consultant">Worldwide</a></li>
+            <li><a href="/seo-expert-in-delhi">Delhi</a> &middot; <a href="/seo-expert-in-noida">Noida</a> &middot; <a href="/seo-expert-in-gurgaon">Gurgaon</a></li>
+            <li><a href="/seo-expert-in-mumbai">Mumbai</a> &middot; <a href="/seo-expert-in-bangalore">Bangalore</a> &middot; <a href="/seo-expert-in-pune">Pune</a></li>
+            <li><a href="/seo-expert-in-hyderabad">Hyderabad</a> &middot; <a href="/seo-expert-in-chennai">Chennai</a> &middot; <a href="/seo-expert-in-kolkata">Kolkata</a></li>
+            <li><a href="/seo-expert-in-ahmedabad">Ahmedabad</a> &middot; <a href="/seo-expert-in-jaipur">Jaipur</a> &middot; <a href="/seo-expert-in-surat">Surat</a></li>
+            <li><a href="/locations">View All 20 Locations &rarr;</a></li>
           </ul>
         </div>
 
@@ -224,17 +271,23 @@
             <li><a href="${waAuditUrl}" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></li>
             <li><a href="mailto:${SITE_CONFIG.email}">${SITE_CONFIG.email}</a></li>
             <li><a href="${SITE_CONFIG.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
-            <li><span>${SITE_CONFIG.location} &middot; Mon&ndash;Sun, 09:00&ndash;19:00 IST</span></li>
+            <li><span>India &amp; Worldwide &middot; Mon&ndash;Sun, 09:00&ndash;19:00 IST</span></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; 2026 Abhishek Jain SEO. All rights reserved.</span>
-        <span>${SITE_CONFIG.location} &middot; <a href="/about" style="color: #94a3b8;">About</a> &middot; <a href="/contact" style="color: #94a3b8;">Free SEO Audit</a></span>
+        <span>Delhi, India &amp; Remote Worldwide &middot; <a href="/results" style="color: #94a3b8;">Results</a> &middot; <a href="/contact" style="color: #94a3b8;">Request Custom Quote</a></span>
       </div>
     </div>
-  </footer>`;
+  </footer>
+  <div class="floating-dock" aria-label="Quick Contact Actions">
+    <button type="button" class="float-top" id="backToTopBtn" aria-label="Back to top">&uarr;</button>
+    <a href="${waAuditUrl}" target="_blank" rel="noopener noreferrer" class="float-wa" aria-label="Chat on WhatsApp">
+      <span>WhatsApp Quote</span> &rarr;
+    </a>
+  </div>`;
 
   const headerSlot = document.getElementById("shared-header");
   if (headerSlot) {
