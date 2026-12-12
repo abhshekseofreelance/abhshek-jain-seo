@@ -49,8 +49,9 @@ function toCleanRoute(relHtml) {
 
 function getPriority(route) {
   if (route === "/") return "1.0";
-  if (route.startsWith("/seo-expert-in-")) return "0.95";
-  if (route === "/blog" || route === "/pricing") return "0.9";
+  if (route === "/seo-expert-in-india" || route === "/international-seo-consultant" || route === "/locations") return "0.95";
+  if (route.startsWith("/seo-expert-in-")) return "0.9";
+  if (route === "/blog") return "0.9";
   if (route.startsWith("/blog/")) return "0.9";
   if (route === "/service" || route === "/results" || route === "/contact") return "0.85";
   if (route.startsWith("/service/")) return "0.8";
@@ -367,7 +368,11 @@ function generateBlogHub(htmlFiles) {
   <meta name="twitter:title" content="SEO Blog &amp; Local Search Guides | Abhishek Jain SEO" />
   <meta name="twitter:description" content="Practical SEO, Local Search, Technical Indexing, and AI Search (AEO/GEO) guides by Delhi SEO consultant Abhishek Jain." />
   <meta name="twitter:image" content="${SITE_URL}/images/logo.png" />
-  <link rel="icon" type="image/png" href="/images/favicon.png" />
+  <meta name="application-name" content="Abhishek Jain SEO" />
+  <meta name="apple-mobile-web-app-title" content="Abhishek Jain SEO" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" href="/images/favicon.png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180" />
   <link rel="stylesheet" href="/assets/style.css" />
   <script type="application/ld+json">${JSON.stringify(blogGraph, null, 2)}</script>
 </head>
