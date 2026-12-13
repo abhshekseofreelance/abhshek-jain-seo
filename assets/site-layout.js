@@ -11,10 +11,25 @@
     location: "Delhi, India",
     logoSrc: "/images/logo.png",
     faviconHref: "/images/favicon.png",
-    googleSiteVerification: "gb8zI1pXaGFLtMHu4K84HN53Yynrc1VwxJXQn6mF-Ic"
+    googleSiteVerification: "gb8zI1pXaGFLtMHu4K84HN53Yynrc1VwxJXQn6mF-Ic",
+    gtmId: "GTM-M5SRDWWC"
   };
 
   window.SITE_CONFIG = SITE_CONFIG;
+
+  // Load Google Tag Manager once per page
+  if (SITE_CONFIG.gtmId && !window.__gtmLoaded) {
+    window.__gtmLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      "gtm.start": new Date().getTime(),
+      event: "gtm.js"
+    });
+    const gtmScript = document.createElement("script");
+    gtmScript.async = true;
+    gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(SITE_CONFIG.gtmId)}`;
+    document.head.appendChild(gtmScript);
+  }
 
   const path = (window.location.pathname || "/").replace(/\/+$/, "") || "/";
   const isServices = path.startsWith("/services");
@@ -43,41 +58,41 @@
       <nav class="nav-menu" aria-label="Primary Navigation">
         <!-- SERVICES MEGA MENU -->
         <div class="nav-dropdown">
-          <a href="/services" class="dropdown-trigger ${isServices ? "active" : ""}">Services &#9662;</a>
+          <a href="/services" class="dropdown-trigger ${isServices ? "active" : ""}">Services ▾</a>
           <div class="mega-panel mega-services" role="menu">
             <div class="mega-cols-4">
               <div>
                 <div class="mega-col-title">E-Commerce SEO</div>
                 <a href="/services/ecommerce-seo" class="mega-link">
                   <strong>E-commerce SEO</strong>
-                  <span>Category, product pages &amp; store architecture</span>
+                  <span>Category, product pages & store architecture</span>
                 </a>
                 <a href="/services/shopify-seo" class="mega-link">
                   <strong>Shopify SEO</strong>
-                  <span>Duplicate URLs, collections &amp; theme speed</span>
+                  <span>Duplicate URLs, collections & theme speed</span>
                 </a>
                 <a href="/services/woocommerce-seo" class="mega-link">
                   <strong>WooCommerce SEO</strong>
-                  <span>WordPress store crawl &amp; speed fixes</span>
+                  <span>WordPress store crawl & speed fixes</span>
                 </a>
               </div>
               <div>
-                <div class="mega-col-title">Technical &amp; Recovery</div>
+                <div class="mega-col-title">Technical & Recovery</div>
                 <a href="/services/seo-audit" class="mega-link">
                   <strong>SEO Audit</strong>
                   <span>Manual review with prioritised fix list</span>
                 </a>
                 <a href="/services/traffic-drop-recovery" class="mega-link">
                   <strong>Traffic Drop Recovery</strong>
-                  <span>Diagnose &amp; recover after Google updates</span>
+                  <span>Diagnose & recover after Google updates</span>
                 </a>
                 <a href="/services/technical-seo" class="mega-link">
                   <strong>Technical SEO</strong>
-                  <span>Crawling, indexing, canonicals &amp; schema</span>
+                  <span>Crawling, indexing, canonicals & schema</span>
                 </a>
                 <a href="/services/core-web-vitals" class="mega-link">
                   <strong>Core Web Vitals</strong>
-                  <span>Faster mobile LCP, INP &amp; CLS templates</span>
+                  <span>Faster mobile LCP, INP & CLS templates</span>
                 </a>
                 <a href="/services/seo-migration" class="mega-link">
                   <strong>SEO Migration</strong>
@@ -85,112 +100,112 @@
                 </a>
               </div>
               <div>
-                <div class="mega-col-title">AI Search &amp; Growth</div>
+                <div class="mega-col-title">AI Search & Growth</div>
                 <a href="/services/ai-search-optimisation" class="mega-link">
                   <strong>AI Search Optimisation</strong>
-                  <span>Google AI Overviews, ChatGPT &amp; Gemini (AEO/GEO)</span>
+                  <span>Google AI Overviews, ChatGPT & Gemini (AEO/GEO)</span>
                 </a>
                 <a href="/services/content-strategy" class="mega-link">
                   <strong>Content Strategy</strong>
-                  <span>Topic clusters &amp; briefs that support money pages</span>
+                  <span>Topic clusters & briefs that support money pages</span>
                 </a>
                 <a href="/services/paid-ads-social" class="mega-link">
-                  <strong>Google &amp; Meta Ads</strong>
-                  <span>High-intent PPC &amp; GA4 conversion tracking</span>
+                  <strong>Google & Meta Ads</strong>
+                  <span>High-intent PPC & GA4 conversion tracking</span>
                 </a>
               </div>
               <div>
                 <div class="mega-col-title">Local SEO</div>
                 <a href="/services/local-seo" class="mega-link">
                   <strong>Local SEO</strong>
-                  <span>Google Map Pack &amp; service-area pages</span>
+                  <span>Google Map Pack & service-area pages</span>
                 </a>
                 <a href="/services/google-business-profile" class="mega-link">
                   <strong>Google Business Profile</strong>
-                  <span>Profile tuning, posts, reviews &amp; calls</span>
+                  <span>Profile tuning, posts, reviews & calls</span>
                 </a>
                 <a href="/services/on-page-seo" class="mega-link">
                   <strong>On-Page SEO</strong>
-                  <span>Intent mapping, headings, CTR &amp; links</span>
+                  <span>Intent mapping, headings, CTR & links</span>
                 </a>
                 <a href="/services/off-page-seo" class="mega-link">
                   <strong>Off-Page SEO</strong>
-                  <span>Clean citations, white-hat links &amp; entities</span>
+                  <span>Clean citations, white-hat links & entities</span>
                 </a>
               </div>
             </div>
             <div class="mega-footer">
               <span>Not sure where to start? Every engagement begins with a manual SEO audit.</span>
-              <a href="/services">View all 15 services &rarr;</a>
+              <a href="/services">View all 15 services →</a>
             </div>
           </div>
         </div>
 
         <!-- INDUSTRIES MEGA MENU -->
         <div class="nav-dropdown">
-          <a href="/industries" class="dropdown-trigger ${isIndustries ? "active" : ""}">Industries &#9662;</a>
+          <a href="/industries" class="dropdown-trigger ${isIndustries ? "active" : ""}">Industries ▾</a>
           <div class="mega-panel mega-industries" role="menu">
             <div class="mega-cols-2">
               <div>
-                <div class="mega-col-title">Online Stores &amp; B2B</div>
+                <div class="mega-col-title">Online Stores & B2B</div>
                 <a href="/industries/fashion-apparel" class="mega-link">
-                  <strong>Fashion &amp; Apparel</strong>
-                  <span>Size/color filters &amp; seasonal collections</span>
+                  <strong>Fashion & Apparel</strong>
+                  <span>Size/color filters & seasonal collections</span>
                 </a>
                 <a href="/industries/beauty-skincare" class="mega-link">
-                  <strong>Beauty &amp; Skincare</strong>
-                  <span>Ingredient hubs, concerns &amp; D2C guides</span>
+                  <strong>Beauty & Skincare</strong>
+                  <span>Ingredient hubs, concerns & D2C guides</span>
                 </a>
                 <a href="/industries/health-wellness" class="mega-link">
-                  <strong>Health &amp; Wellness</strong>
-                  <span>E-E-A-T trust signals &amp; careful claims</span>
+                  <strong>Health & Wellness</strong>
+                  <span>E-E-A-T trust signals & careful claims</span>
                 </a>
                 <a href="/industries/electronics-smart-home" class="mega-link">
-                  <strong>Electronics &amp; Smart Home</strong>
-                  <span>Spec tables, lighting &amp; automation niches</span>
+                  <strong>Electronics & Smart Home</strong>
+                  <span>Spec tables, lighting & automation niches</span>
                 </a>
                 <a href="/industries/manufacturing-b2b" class="mega-link">
-                  <strong>Manufacturing &amp; B2B</strong>
-                  <span>Catalog indexing &amp; direct RFQ capture</span>
+                  <strong>Manufacturing & B2B</strong>
+                  <span>Catalog indexing & direct RFQ capture</span>
                 </a>
               </div>
               <div>
-                <div class="mega-col-title">Local &amp; Service Businesses</div>
+                <div class="mega-col-title">Local & Service Businesses</div>
                 <a href="/industries/clinics-dental" class="mega-link">
-                  <strong>Clinics &amp; Dental</strong>
-                  <span>Treatment pages, Map Pack &amp; patient reviews</span>
+                  <strong>Clinics & Dental</strong>
+                  <span>Treatment pages, Map Pack & patient reviews</span>
                 </a>
                 <a href="/industries/home-improvement" class="mega-link">
-                  <strong>Home Improvement &amp; Interiors</strong>
-                  <span>Service-area pages &amp; quote-ready calls</span>
+                  <strong>Home Improvement & Interiors</strong>
+                  <span>Service-area pages & quote-ready calls</span>
                 </a>
                 <a href="/industries/real-estate" class="mega-link">
                   <strong>Real Estate</strong>
-                  <span>Suburb/corridor pages &amp; buyer visibility</span>
+                  <span>Suburb/corridor pages & buyer visibility</span>
                 </a>
                 <a href="/industries/ndis-providers" class="mega-link">
-                  <strong>NDIS &amp; Care Providers</strong>
-                  <span>SIL, SDA, suburb pages &amp; compliant reviews</span>
+                  <strong>NDIS & Care Providers</strong>
+                  <span>SIL, SDA, suburb pages & compliant reviews</span>
                 </a>
               </div>
             </div>
             <div class="mega-footer">
               <span>SEO built around how your specific buyers search and convert.</span>
-              <a href="/industries">All industries &rarr;</a>
+              <a href="/industries">All industries →</a>
             </div>
           </div>
         </div>
 
         <!-- CASE STUDIES MEGA MENU -->
         <div class="nav-dropdown">
-          <a href="/case-studies" class="dropdown-trigger ${isCases ? "active" : ""}">Case Studies &#9662;</a>
+          <a href="/case-studies" class="dropdown-trigger ${isCases ? "active" : ""}">Case Studies ▾</a>
           <div class="mega-panel mega-cases" role="menu">
             <div class="mega-cols-2">
               <div>
-                <div class="mega-col-title">Local &amp; Organic Proof</div>
+                <div class="mega-col-title">Local & Organic Proof</div>
                 <a href="/case-studies/local-gbp-growth" class="mega-link">
                   <strong>Local Service Brand (GBP)</strong>
-                  <span>4,247 actions (+149% YoY) &amp; 1,284 calls</span>
+                  <span>4,247 actions (+149% YoY) & 1,284 calls</span>
                 </a>
                 <a href="/case-studies/organic-click-scale" class="mega-link">
                   <strong>Commercial Organic Scale</strong>
@@ -198,27 +213,27 @@
                 </a>
               </div>
               <div>
-                <div class="mega-col-title">Niche &amp; B2B Growth</div>
+                <div class="mega-col-title">Niche & B2B Growth</div>
                 <a href="/case-studies/home-automation-growth" class="mega-link">
-                  <strong>Smart Home &amp; Automation</strong>
-                  <span>+1,107% GA4 user surge &amp; +956% sessions</span>
+                  <strong>Smart Home & Automation</strong>
+                  <span>+1,107% GA4 user surge & +956% sessions</span>
                 </a>
                 <a href="/case-studies/b2b-manufacturing-seo" class="mega-link">
-                  <strong>B2B Manufacturing &amp; AI</strong>
-                  <span>3.3K users / 17K events &amp; 214K AI impr.</span>
+                  <strong>B2B Manufacturing & AI</strong>
+                  <span>3.3K users / 17K events & 214K AI impr.</span>
                 </a>
               </div>
             </div>
             <div class="mega-footer">
-              <span>Inspect all 23 NDA-verified GSC, GA4 &amp; Google Business Profile screenshots.</span>
-              <a href="/case-studies">All case studies &amp; proof &rarr;</a>
+              <span>Inspect all 23 NDA-verified GSC, GA4 & Google Business Profile screenshots.</span>
+              <a href="/case-studies">All case studies & proof →</a>
             </div>
           </div>
         </div>
 
         <!-- FOR AGENCIES MEGA MENU -->
         <div class="nav-dropdown">
-          <a href="/white-label-seo" class="dropdown-trigger ${isAgencies ? "active" : ""}">For Agencies &#9662;</a>
+          <a href="/white-label-seo" class="dropdown-trigger ${isAgencies ? "active" : ""}">For Agencies ▾</a>
           <div class="mega-panel mega-agencies" role="menu">
             <div class="mega-cols-2">
               <div>
@@ -229,21 +244,21 @@
                 </a>
                 <a href="/white-label-ecommerce-seo" class="mega-link">
                   <strong>White-Label E-commerce SEO</strong>
-                  <span>Shopify, WooCommerce &amp; catalog delivery</span>
+                  <span>Shopify, WooCommerce & catalog delivery</span>
                 </a>
                 <a href="/white-label-local-seo" class="mega-link">
                   <strong>White-Label Local SEO</strong>
-                  <span>GBP, citations &amp; location pages for clients</span>
+                  <span>GBP, citations & location pages for clients</span>
                 </a>
               </div>
               <div>
                 <div class="mega-col-title">How Partnering Works</div>
                 <a href="/white-label-seo#partner-process" class="mega-link">
                   <strong>4-Step Partner Process</strong>
-                  <span>Brief, audit, monthly execution &amp; work log</span>
+                  <span>Brief, audit, monthly execution & work log</span>
                 </a>
                 <a href="/white-label-seo#unbranded-nda" class="mega-link">
-                  <strong>Unbranded Reports &amp; NDA</strong>
+                  <strong>Unbranded Reports & NDA</strong>
                   <span>Your logo, your client relationship, zero outreach</span>
                 </a>
                 <a href="/contact" class="mega-link">
@@ -254,7 +269,7 @@
             </div>
             <div class="mega-footer">
               <span>Run an agency? You keep the client. I do the SEO behind your brand.</span>
-              <a href="/white-label-seo">Become a partner &rarr;</a>
+              <a href="/white-label-seo">Become a partner →</a>
             </div>
           </div>
         </div>
@@ -264,8 +279,8 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="/free-seo-audit" class="btn btn-primary btn-sm">Free SEO Audit &rarr;</a>
-        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Open Navigation Menu" aria-expanded="false">&#9776;</button>
+        <a href="/free-seo-audit" class="btn btn-primary btn-sm">Free SEO Audit →</a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Open Navigation Menu" aria-expanded="false">☰</button>
       </div>
     </div>
 
@@ -280,7 +295,7 @@
 
       <div class="mobile-drawer-group">
         <button type="button" class="mobile-acc-btn" data-mobile-acc="mobServices">
-          <span>Services (15)</span><span>&#9662;</span>
+          <span>Services (15)</span><span>▾</span>
         </button>
         <div class="mobile-acc-panel" id="mobServices">
           <a href="/services" class="sub-link">All SEO Services</a>
@@ -298,40 +313,40 @@
           <a href="/services/google-business-profile" class="sub-link">Google Business Profile</a>
           <a href="/services/on-page-seo" class="sub-link">On-Page SEO</a>
           <a href="/services/off-page-seo" class="sub-link">Off-Page SEO</a>
-          <a href="/services/paid-ads-social" class="sub-link">Google &amp; Meta Ads</a>
+          <a href="/services/paid-ads-social" class="sub-link">Google & Meta Ads</a>
         </div>
       </div>
 
       <div class="mobile-drawer-group">
         <button type="button" class="mobile-acc-btn" data-mobile-acc="mobIndustries">
-          <span>Industries</span><span>&#9662;</span>
+          <span>Industries</span><span>▾</span>
         </button>
         <div class="mobile-acc-panel" id="mobIndustries">
           <a href="/industries" class="sub-link">All Industries</a>
-          <a href="/industries/fashion-apparel" class="sub-link">Fashion &amp; Apparel</a>
-          <a href="/industries/beauty-skincare" class="sub-link">Beauty &amp; Skincare</a>
-          <a href="/industries/health-wellness" class="sub-link">Health &amp; Wellness</a>
-          <a href="/industries/electronics-smart-home" class="sub-link">Electronics &amp; Smart Home</a>
-          <a href="/industries/manufacturing-b2b" class="sub-link">Manufacturing &amp; B2B</a>
-          <a href="/industries/clinics-dental" class="sub-link">Clinics &amp; Dental</a>
+          <a href="/industries/fashion-apparel" class="sub-link">Fashion & Apparel</a>
+          <a href="/industries/beauty-skincare" class="sub-link">Beauty & Skincare</a>
+          <a href="/industries/health-wellness" class="sub-link">Health & Wellness</a>
+          <a href="/industries/electronics-smart-home" class="sub-link">Electronics & Smart Home</a>
+          <a href="/industries/manufacturing-b2b" class="sub-link">Manufacturing & B2B</a>
+          <a href="/industries/clinics-dental" class="sub-link">Clinics & Dental</a>
           <a href="/industries/home-improvement" class="sub-link">Home Improvement</a>
           <a href="/industries/real-estate" class="sub-link">Real Estate</a>
-          <a href="/industries/ndis-providers" class="sub-link">NDIS &amp; Care Providers</a>
+          <a href="/industries/ndis-providers" class="sub-link">NDIS & Care Providers</a>
         </div>
       </div>
 
       <div class="mobile-drawer-group">
         <button type="button" class="mobile-acc-btn" data-mobile-acc="mobCases">
-          <span>Case Studies &amp; Agencies</span><span>&#9662;</span>
+          <span>Case Studies & Agencies</span><span>▾</span>
         </button>
         <div class="mobile-acc-panel" id="mobCases">
-          <a href="/case-studies" class="sub-link">All Case Studies &amp; 23 Dashboards</a>
+          <a href="/case-studies" class="sub-link">All Case Studies & 23 Dashboards</a>
           <a href="/case-studies/local-gbp-growth" class="sub-link">Local GBP Growth (+149%)</a>
           <a href="/case-studies/organic-click-scale" class="sub-link">Organic Click Scale (54.2K)</a>
           <a href="/case-studies/home-automation-growth" class="sub-link">Smart Home (+1,107% Users)</a>
-          <a href="/case-studies/b2b-manufacturing-seo" class="sub-link">B2B Manufacturing &amp; AI</a>
+          <a href="/case-studies/b2b-manufacturing-seo" class="sub-link">B2B Manufacturing & AI</a>
           <a href="/white-label-seo" class="sub-link">White-Label SEO for Agencies</a>
-          <a href="/locations" class="sub-link">Locations (India &amp; Global)</a>
+          <a href="/locations" class="sub-link">Locations (India & Global)</a>
         </div>
       </div>
 
@@ -355,9 +370,9 @@
             </span>
           </a>
           <p style="line-height: 1.65; margin-bottom: 14px;">
-            Turning search into measurable leads &amp; revenue. Technical SEO, E-commerce SEO, Google Maps, and AI Search (AEO/GEO) for businesses across India and worldwide.
+            Turning search into measurable leads & revenue. Technical SEO, E-commerce SEO, Google Maps, and AI Search (AEO/GEO) for businesses across India and worldwide.
           </p>
-          <a href="/free-seo-audit" style="color: #34d399; font-weight: 700; font-size: 0.85rem;">Request a free SEO audit &rarr;</a>
+          <a href="/free-seo-audit" style="color: #34d399; font-weight: 700; font-size: 0.85rem;">Request a free SEO audit →</a>
         </div>
 
         <div class="footer-col">
@@ -376,23 +391,23 @@
         <div class="footer-col">
           <h4>Industries</h4>
           <ul>
-            <li><a href="/industries/fashion-apparel">Fashion &amp; Apparel</a></li>
-            <li><a href="/industries/beauty-skincare">Beauty &amp; Skincare</a></li>
-            <li><a href="/industries/health-wellness">Health &amp; Wellness</a></li>
-            <li><a href="/industries/electronics-smart-home">Electronics &amp; Smart Home</a></li>
-            <li><a href="/industries/manufacturing-b2b">Manufacturing &amp; B2B</a></li>
-            <li><a href="/industries/clinics-dental">Clinics &amp; Dental</a></li>
+            <li><a href="/industries/fashion-apparel">Fashion & Apparel</a></li>
+            <li><a href="/industries/beauty-skincare">Beauty & Skincare</a></li>
+            <li><a href="/industries/health-wellness">Health & Wellness</a></li>
+            <li><a href="/industries/electronics-smart-home">Electronics & Smart Home</a></li>
+            <li><a href="/industries/manufacturing-b2b">Manufacturing & B2B</a></li>
+            <li><a href="/industries/clinics-dental">Clinics & Dental</a></li>
             <li><a href="/industries/home-improvement">Home Improvement</a></li>
             <li><a href="/industries/real-estate">Real Estate</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Explore &amp; Agencies</h4>
+          <h4>Explore & Agencies</h4>
           <ul>
             <li><a href="/about">About</a></li>
             <li><a href="/case-studies">Case Studies (23 Proof)</a></li>
-            <li><a href="/blog">Blog &amp; SEO Guides</a></li>
+            <li><a href="/blog">Blog & SEO Guides</a></li>
             <li><a href="/free-seo-audit">Free SEO Audit</a></li>
             <li><a href="/white-label-seo">White-Label SEO</a></li>
             <li><a href="/white-label-ecommerce-seo">White-Label E-commerce</a></li>
@@ -409,7 +424,7 @@
             <li><a href="/locations/united-kingdom">United Kingdom</a></li>
             <li><a href="/locations/australia">Australia</a></li>
             <li><a href="/locations/uae">UAE (Dubai)</a></li>
-            <li><a href="/locations">All 23 locations &rarr;</a></li>
+            <li><a href="/locations">All 23 locations →</a></li>
           </ul>
         </div>
 
@@ -421,25 +436,25 @@
             <li><a href="${waAuditUrl}" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></li>
             <li><a href="${SITE_CONFIG.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
             <li><a href="/contact">Contact Page</a></li>
-            <li><span>Delhi, India &middot; India, USA, UK, UAE &amp; AU</span></li>
+            <li><span>Delhi, India · India, USA, UK, UAE & AU</span></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 Abhishek Jain SEO. All rights reserved.</span>
+        <span>© 2026 Abhishek Jain SEO. All rights reserved.</span>
         <span>
           <a href="/privacy-policy" style="color: #94a3b8;">Privacy Policy</a>
-          &middot;
+          ·
           <a href="/sitemap.xml" style="color: #94a3b8;">Sitemap</a>
         </span>
       </div>
     </div>
   </footer>
   <div class="floating-dock" aria-label="Quick Contact Actions">
-    <button type="button" class="float-top" id="backToTopBtn" aria-label="Back to top">&uarr;</button>
+    <button type="button" class="float-top" id="backToTopBtn" aria-label="Back to top">↑</button>
     <a href="${waAuditUrl}" target="_blank" rel="noopener noreferrer" class="float-wa" aria-label="Chat on WhatsApp">
-      <span>Free Audit on WhatsApp</span> &rarr;
+      <span>Free Audit on WhatsApp</span> →
     </a>
   </div>`;
 
