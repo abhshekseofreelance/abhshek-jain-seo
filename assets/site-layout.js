@@ -8,8 +8,14 @@
     whatsappBase: "https://wa.me/919873776693",
     email: "abhijain9873776693@gmail.com",
     linkedin: "https://www.linkedin.com/in/abhishek-jain-seo/",
+    instagram: "https://www.instagram.com/abhishekjainseo/",
+    facebook: "https://www.facebook.com/abhishekjainseoindia",
+    gbpUrl: "https://share.google/pqZCXuh1Scxd1zxsZ",
+    plusCode: "M7CJ+7Q Delhi",
     location: "Delhi, India",
     logoSrc: "/images/logo.png",
+    logoLightSrc: "/images/logo-light.png",
+    logoDarkSrc: "/images/logo-dark.png",
     faviconHref: "/images/favicon.png",
     googleSiteVerification: "gb8zI1pXaGFLtMHu4K84HN53Yynrc1VwxJXQn6mF-Ic",
     gtmId: "GTM-M5SRDWWC"
@@ -48,11 +54,7 @@
   <header class="nav" data-shared-header="true">
     <div class="container nav-inner">
       <a href="/" class="brand" aria-label="Abhishek Jain SEO Home">
-        <img src="${SITE_CONFIG.logoSrc}" alt="Abhishek Jain SEO logo" class="brand-logo-img" width="38" height="38" />
-        <span class="brand-text-wrap">
-          <span class="brand-name">${SITE_CONFIG.siteName}</span>
-          <span class="brand-sub">${SITE_CONFIG.tagline}</span>
-        </span>
+        <img src="${SITE_CONFIG.logoLightSrc}" alt="Abhishek Jain SEO" class="brand-logo-img" width="158" height="44" />
       </a>
 
       <nav class="nav-menu" aria-label="Primary Navigation">
@@ -362,12 +364,8 @@
     <div class="container">
       <div class="footer-grid-6">
         <div class="footer-col">
-          <a href="/" class="brand" style="color: #fff; margin-bottom: 12px;">
-            <img src="${SITE_CONFIG.logoSrc}" alt="Abhishek Jain SEO logo" class="brand-logo-img" width="38" height="38" />
-            <span class="brand-text-wrap">
-              <span class="brand-name">${SITE_CONFIG.siteName}</span>
-              <span class="brand-sub">${SITE_CONFIG.tagline}</span>
-            </span>
+          <a href="/" class="brand footer-brand" aria-label="Abhishek Jain SEO Home">
+            <img src="${SITE_CONFIG.logoDarkSrc}" alt="Abhishek Jain SEO" class="brand-logo-img footer-logo-img" width="165" height="46" />
           </a>
           <p style="line-height: 1.65; margin-bottom: 14px;">
             Turning search into measurable leads & revenue. Technical SEO, E-commerce SEO, Google Maps, and AI Search (AEO/GEO) for businesses across India and worldwide.
@@ -429,14 +427,15 @@
         </div>
 
         <div class="footer-col">
-          <h4>Contact</h4>
+          <h4>Contact & Profiles</h4>
           <ul>
             <li><a href="mailto:${SITE_CONFIG.email}">${SITE_CONFIG.email}</a></li>
             <li><a href="${SITE_CONFIG.phoneHref}">${SITE_CONFIG.phoneDisplay}</a></li>
             <li><a href="${waAuditUrl}" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></li>
-            <li><a href="${SITE_CONFIG.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
+            <li><a href="${SITE_CONFIG.gbpUrl}" target="_blank" rel="noopener noreferrer">Google Business Profile</a></li>
+            <li><a href="${SITE_CONFIG.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="${SITE_CONFIG.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="${SITE_CONFIG.facebook}" target="_blank" rel="noopener noreferrer">Facebook</a></li>
             <li><a href="/contact">Contact Page</a></li>
-            <li><span>Delhi, India · India, USA, UK, UAE & AU</span></li>
+            <li><a href="${SITE_CONFIG.gbpUrl}" target="_blank" rel="noopener noreferrer">${SITE_CONFIG.plusCode}</a> · <span>India, USA, UK, UAE &amp; AU</span></li>
           </ul>
         </div>
       </div>

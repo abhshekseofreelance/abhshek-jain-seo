@@ -118,12 +118,24 @@ img {
 }
 
 .brand-logo-img {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  object-fit: cover;
-  border: 1px solid rgba(5, 150, 105, 0.25);
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: 195px;
+  object-fit: contain;
+  border: none;
+  border-radius: 0;
+  background: transparent;
   flex-shrink: 0;
+}
+
+.footer-brand {
+  margin-bottom: 14px;
+}
+
+.footer-logo-img {
+  height: 46px;
+  max-width: 210px;
 }
 
 .brand-text-wrap {
@@ -1115,6 +1127,27 @@ tr:last-child td {
   color: #34d399;
 }
 
+.contact-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.contact-social-links a {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f8fafc;
+  text-decoration: underline;
+  text-decoration-color: rgba(52, 211, 153, 0.45);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+
+.contact-social-links a:hover {
+  color: #34d399;
+}
+
 /* =========================================================================
    EDITORIAL BLOG POST SYSTEM (Shared Across All Blog Articles)
    ========================================================================= */
@@ -1692,9 +1725,10 @@ footer {
     gap: 10px;
   }
   .brand-logo-img {
-    width: 34px;
     height: 34px;
-    border-radius: 9px;
+    width: auto;
+    max-width: 155px;
+    border-radius: 0;
   }
   .brand-name {
     font-size: 0.96rem;
@@ -2740,6 +2774,9 @@ footer {
 }
 
 @media (max-width: 1080px) {
+  .brand-logo-img {
+    height: 40px;
+  }
   .nav-menu {
     gap: 16px;
     font-size: 0.87rem;
