@@ -11,7 +11,7 @@
     instagram: "https://www.instagram.com/abhishekjainseo/",
     facebook: "https://www.facebook.com/abhishekjainseoindia",
     gbpUrl: "https://share.google/pqZCXuh1Scxd1zxsZ",
-    plusCode: "M7CJ+7Q Delhi",
+    address: "Goverdhan Behari Colony, Block N, Bihari Colony, Shahdara, Delhi, 110032",
     location: "Delhi, India",
     logoSrc: "/images/logo.png",
     logoLightSrc: "/images/logo-light.png",
@@ -435,7 +435,8 @@
             <li><a href="${SITE_CONFIG.gbpUrl}" target="_blank" rel="noopener noreferrer">Google Business Profile</a></li>
             <li><a href="${SITE_CONFIG.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="${SITE_CONFIG.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="${SITE_CONFIG.facebook}" target="_blank" rel="noopener noreferrer">Facebook</a></li>
             <li><a href="/contact">Contact Page</a></li>
-            <li><a href="${SITE_CONFIG.gbpUrl}" target="_blank" rel="noopener noreferrer">${SITE_CONFIG.plusCode}</a> · <span>India, USA, UK, UAE &amp; AU</span></li>
+            <li><a href="${SITE_CONFIG.gbpUrl}" target="_blank" rel="noopener noreferrer">${SITE_CONFIG.address}</a></li>
+            <li><span>Serving India, USA, UK, UAE &amp; AU</span></li>
           </ul>
         </div>
       </div>
