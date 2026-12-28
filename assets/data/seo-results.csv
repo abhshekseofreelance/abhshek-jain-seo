@@ -1,0 +1,138 @@
+source,account,metric,value
+Google Search Console,Site A,clicks,77.8K
+Google Search Console,Site A,impressions,6.09M
+Google Search Console,Site A,ctr,1.3%
+Google Search Console,Site A,average position,5.5
+Google Search Console,Site B,clicks,62.8K
+Google Search Console,Site B,impressions,922K
+Google Search Console,Site B,ctr,6.8%
+Google Search Console,Site B,average position,8.8
+Google Search Console,Site C,clicks,27.3K
+Google Search Console,Site C,impressions,1.53M
+Google Search Console,Site C,ctr,1.8%
+Google Search Console,Site C,average position,5.2
+Google Search Console,Site D,clicks,6.53K
+Google Search Console,Site D,impressions,819K
+Google Search Console,Site D,ctr,0.8%
+Google Search Console,Site D,average position,6.1
+Google Search Console,Site E,clicks,3.79K
+Google Search Console,Site E,impressions,315K
+Google Search Console,Site E,ctr,1.2%
+Google Search Console,Site E,average position,10.2
+Google Search Console,Site F,clicks,3.72K
+Google Search Console,Site F,impressions,308K
+Google Search Console,Site F,ctr,1.2%
+Google Search Console,Site F,average position,7.9
+Google Search Console,Site G,clicks,2.79K
+Google Search Console,Site G,impressions,284K
+Google Search Console,Site G,ctr,1%
+Google Search Console,Site G,average position,15.4
+Google Search Console,Site H,clicks,2.71K
+Google Search Console,Site H,impressions,193K
+Google Search Console,Site H,ctr,1.4%
+Google Search Console,Site H,average position,9.9
+Google Search Console,Site I,clicks,1.65K
+Google Search Console,Site I,impressions,85.8K
+Google Search Console,Site I,ctr,1.9%
+Google Search Console,Site I,average position,15.2
+Google Search Console,Site J,clicks,1.53K
+Google Search Console,Site J,impressions,58K
+Google Search Console,Site J,ctr,2.6%
+Google Search Console,Site J,average position,8.8
+Google Search Console,Site K,clicks,754
+Google Search Console,Site K,impressions,61.1K
+Google Search Console,Site K,ctr,1.2%
+Google Search Console,Site K,average position,7.4
+Google Search Console,Site L,clicks,353
+Google Search Console,Site L,impressions,42.3K
+Google Search Console,Site L,ctr,0.8%
+Google Search Console,Site L,average position,17.3
+AI search report,Property 1,clicks,3.89K
+AI search report,Property 1,impressions,285K
+AI search report,Property 1,ctr,1.4%
+AI search report,Property 2,clicks,1.34K
+AI search report,Property 2,impressions,268K
+AI search report,Property 2,ctr,0.5%
+AI search report,Property 3,clicks,1.73K
+AI search report,Property 3,impressions,98.5K
+AI search report,Property 3,ctr,1.8%
+AI search report,Property 4,clicks,194
+AI search report,Property 4,impressions,10.6K
+AI search report,Property 4,ctr,1.8%
+AI search report,Property 5,clicks,451
+AI search report,Property 5,impressions,41.6K
+AI search report,Property 5,ctr,1.1%
+AI search report,Property 6,clicks,776
+AI search report,Property 6,impressions,61.2K
+AI search report,Property 6,ctr,1.3%
+AI search report,Property 7,clicks,58
+AI search report,Property 7,impressions,2.7K
+AI search report,Property 7,ctr,2.1%
+AI search report,Property 8,clicks,147
+AI search report,Property 8,impressions,11.2K
+AI search report,Property 8,ctr,1.3%
+Google Business Profile,Profile 1,interactions,4510
+Google Business Profile,Profile 1,calls,1337
+Google Business Profile,Profile 1,chats,855
+Google Business Profile,Profile 1,directions,1364
+Google Business Profile,Profile 1,website clicks,954
+Google Business Profile,Profile 2,interactions,1891
+Google Business Profile,Profile 2,calls,659
+Google Business Profile,Profile 2,chats,85
+Google Business Profile,Profile 2,directions,1064
+Google Business Profile,Profile 2,website clicks,83
+Google Business Profile,Profile 3,interactions,1125
+Google Business Profile,Profile 3,calls,224
+Google Business Profile,Profile 3,chats,86
+Google Business Profile,Profile 3,directions,599
+Google Business Profile,Profile 3,website clicks,216
+Google Business Profile,Profile 4,interactions,1033
+Google Business Profile,Profile 4,calls,126
+Google Business Profile,Profile 4,chats,35
+Google Business Profile,Profile 4,directions,585
+Google Business Profile,Profile 4,website clicks,287
+Google Business Profile,Profile 5,interactions,573
+Google Business Profile,Profile 5,calls,49
+Google Business Profile,Profile 5,chats,0
+Google Business Profile,Profile 5,directions,480
+Google Business Profile,Profile 5,website clicks,44
+Google Business Profile,Profile 6,interactions,460
+Google Business Profile,Profile 6,calls,66
+Google Business Profile,Profile 6,chats,31
+Google Business Profile,Profile 6,directions,303
+Google Business Profile,Profile 6,website clicks,60
+Google Business Profile,Profile 7,interactions,362
+Google Business Profile,Profile 7,calls,3
+Google Business Profile,Profile 7,chats,0
+Google Business Profile,Profile 7,directions,315
+Google Business Profile,Profile 7,website clicks,44
+Google Analytics 4,Property 1,users,11K
+Google Analytics 4,Property 1,views,
+Google Analytics 4,Property 2,users,340
+Google Analytics 4,Property 2,views,
+Google Analytics 4,Property 3,users,28K
+Google Analytics 4,Property 3,views,42K
+Google Analytics 4,Property 4,users,1.4K
+Google Analytics 4,Property 4,views,4.1K
+Google Analytics 4,Property 5,users,4.8K
+Google Analytics 4,Property 5,views,8K
+Google Analytics 4,Property 6,users,45K
+Google Analytics 4,Property 6,views,472K
+Google Analytics 4,Property 7,users,70K
+Google Analytics 4,Property 7,views,153K
+Google Analytics 4,Property 8,users,28K
+Google Analytics 4,Property 8,views,37K
+Google Analytics 4,Property 9,users,14K
+Google Analytics 4,Property 9,views,
+Google Analytics 4,Property 10,users,11K
+Google Analytics 4,Property 10,views,
+Google Analytics 4,Property 11,users,1.1K
+Google Analytics 4,Property 11,views,3.1K
+Google Analytics 4,Property 12,users,4.3K
+Google Analytics 4,Property 12,views,9.7K
+Google Analytics 4,Property 14,users,13K
+Google Analytics 4,Property 14,views,22K
+Google Analytics 4,Property 15,users,4.6K
+Google Analytics 4,Property 15,views,8.8K
+Google Analytics 4,Property 16,users,4.3K
+Google Analytics 4,Property 16,views,6.8K
