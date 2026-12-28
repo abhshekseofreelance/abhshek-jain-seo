@@ -1,0 +1,16 @@
+# Only needed on Apache or cPanel hosting. Vercel uses vercel.json.
+Options -MultiViews -Indexes
+DirectorySlash Off
+RewriteEngine On
+RewriteRule ^projects$ /case-studies [R=301,L]
+RewriteRule ^results$ /case-studies [R=301,L]
+RewriteRule ^services/aeo-geo-aio$ /services/ai-search-optimisation [R=301,L]
+RewriteRule ^industries/home-automation$ /industries/electronics-smart-home [R=301,L]
+RewriteRule ^industries/cosmetics$ /industries/beauty-skincare [R=301,L]
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/([^\s?]+)\.html[\s?]
+RewriteRule ^ /%1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+[^/])$ $1.html [L]
+ErrorDocument 404 /404.html

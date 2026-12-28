@@ -1,0 +1,55 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/projects",
+      "destination": "/case-studies",
+      "permanent": true
+    },
+    {
+      "source": "/results",
+      "destination": "/case-studies",
+      "permanent": true
+    },
+    {
+      "source": "/services/aeo-geo-aio",
+      "destination": "/services/ai-search-optimisation",
+      "permanent": true
+    },
+    {
+      "source": "/industries/home-automation",
+      "destination": "/industries/electronics-smart-home",
+      "permanent": true
+    },
+    {
+      "source": "/industries/cosmetics",
+      "destination": "/industries/beauty-skincare",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(proof|img)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}
