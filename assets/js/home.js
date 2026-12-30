@@ -1,0 +1,288 @@
+/* Abhishek Jain SEO — Creative Homepage Engine:
+   1. Cinematic HUD Split-Curtain Loader with live 00% -> 100% counter
+   2. Native CSS-Sticky Scroll-Driven 5-Chart #results Showcase (Zero Pinning Glitches!)
+   3. Prev/Next/Tab Click Controls + Mobile Swipe/Tap Support + Hero Parallax */
+const ROLES=[
+  'Technical & Local SEO Consultant',
+  'B2B & Industrial SEO Strategist',
+  'E-Commerce & Shopify SEO',
+  'Google Maps & Local Pack Growth',
+  'AI Search Optimisation (AEO & GEO)'
+];
+
+/* ---- Results Dashboard: Native Sticky Scroll Sync + Click + Prev/Next ---- */
+const tabs=$$('#tabs button');
+const resTrack=$('#results .results-track');
+const resStep=$('#resStep');
+const resRailFill=$('#resRailFill');
+const resPrev=$('#resPrev');
+const resNext=$('#resNext');
+let view=-1, chart=null, chartLive=false;
+
+function isStickyMode(){
+  return !REDUCED && window.innerWidth >= 1024 && window.innerHeight >= 650 && !!resTrack;
+}
+
+function setView(i,force){
+  const idx = clamp(i, 0, VIEWS.length - 1);
+  if(idx===view&&!force) return;
+  view=idx;
+  tabs.forEach((b,j)=>b.setAttribute('aria-selected',String(j===idx)));
+  if(resStep) resStep.textContent = `0${idx+1} / 0${VIEWS.length}`;
+  if(resRailFill && !isStickyMode()){
+    resRailFill.style.transform=`scaleX(${((idx+1)/VIEWS.length).toFixed(3)})`;
+  }
+  if(chartLive) drawChart(idx);
+  /* Keep active tab visible in horizontal pill bar on mobile */
+  if(window.innerWidth < 960 && tabs[idx]){
+    tabs[idx].scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+  }
+}
+
+function jumpToView(i){
+  const idx = (i + VIEWS.length) % VIEWS.length;
+  if(isStickyMode()){
+    const rect=resTrack.getBoundingClientRect();
+    const trackTop = rect.top + window.scrollY;
+    const travel = Math.max(1, resTrack.offsetHeight - window.innerHeight);
+    const targetP = (idx + 0.35) / VIEWS.length;
+    setView(idx);
+    scrollToY(trackTop + travel * targetP);
+  } else {
+    setView(idx);
+  }
+}
+
+tabs.forEach((b,i)=>b.addEventListener('click',()=>jumpToView(i)));
+resPrev?.addEventListener('click',()=>jumpToView(view - 1));
+resNext?.addEventListener('click',()=>jumpToView(view + 1));
+
+$('#tabs')?.addEventListener('keydown',e=>{
+  const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
+  if(!d) return;
+  e.preventDefault();
+  const next=(view+d+VIEWS.length)%VIEWS.length;
+  tabs[next]?.focus({preventScroll:true});
+  jumpToView(next);
+});
+
+/* Native rAF Scroll Tracker for Sticky #results Track (60fps, Zero ScrollTrigger Pinning Bugs!) */
+let resTick=false;
+function syncResultsScroll(){
+  resTick=false;
+  if(!resTrack) return;
+  if(!isStickyMode()){
+    S.results = VIEWS.length > 1 ? view / (VIEWS.length - 1) : 0;
+    return;
+  }
+  const rect = resTrack.getBoundingClientRect();
+  const travel = Math.max(1, resTrack.offsetHeight - window.innerHeight);
+  const p = clamp(-rect.top / travel);
+  S.results = p;
+  if(resRailFill) resRailFill.style.transform=`scaleX(${Math.max(0.06, p).toFixed(4)})`;
+
+  /* Only update active tab while user is inside or passing through the sticky track */
+  if(rect.top <= window.innerHeight * 0.15 && rect.bottom >= window.innerHeight * 0.4){
+    const targetIdx = Math.min(VIEWS.length - 1, Math.floor(p * VIEWS.length));
+    if(targetIdx !== view) setView(targetIdx);
+  }
+}
+addEventListener('scroll',()=>{
+  if(!resTick){ resTick=true; requestAnimationFrame(syncResultsScroll); }
+},{passive:true});
+addEventListener('resize',()=>{ requestAnimationFrame(syncResultsScroll); },{passive:true});
+
+/* ---- Chart.js Configuration ---- */
+if(window.Chart){
+  Chart.defaults.font.family='Inter, sans-serif';
+  Chart.defaults.font.size=13;
+  Chart.defaults.color='#cbd7e3';
+}
+const notes = {
+  id:'notes',
+  beforeDatasetsDraw(c){
+    if(VIEWS[view].kind!=='pos') return;
+    const {ctx,chartArea:a,scales:{x}}=c, m=x.getPixelForValue(10);
+    ctx.save();
+    ctx.fillStyle='rgba(7,159,230,.08)'; ctx.fillRect(a.left,a.top,m-a.left,a.bottom-a.top);
+    ctx.fillStyle='rgba(12,184,124,.12)'; ctx.fillRect(m,a.top,a.right-m,a.bottom-a.top);
+    ctx.restore();
+  },
+  afterDatasetsDraw(c){
+    const v=VIEWS[view], {ctx}=c;
+    ctx.save();
+    ctx.font='700 '+(v.show.length>9?11.5:13)+'px "JetBrains Mono", monospace';
+    ctx.textBaseline='middle';
+    ctx.fillStyle='#f8fafc';
+    if(v.kind==='stack'){
+      const m=c.getDatasetMeta(c.data.datasets.length-1).data;
+      ctx.textAlign='left';
+      m.forEach((b,i)=>ctx.fillText(v.show[i],b.x+10,b.y));
+    } else {
+      c.getDatasetMeta(0).data.forEach((b,i)=>{
+        const inside=v.kind==='pos';
+        ctx.textAlign=inside?'right':'left';
+        ctx.fillStyle=inside?'#02120e':'#f8fafc';
+        ctx.fillText(v.show[i],inside?c.scales.x.getPixelForValue(v.data[i])-12:b.x+10,b.y);
+      });
+    }
+    ctx.restore();
+  }
+};
+
+function drawChart(i){
+  if(!window.Chart) return;
+  const v=VIEWS[i];
+  $('#cTitle').textContent=v.title;
+  $('#cNote').textContent=v.note;
+  chart?.destroy();
+  const cv=$('#chart');
+  if(!cv) return;
+  cv.setAttribute('aria-label', v.title+': '+v.labels.map((l,j)=>l+' '+v.show[j]).join(', '));
+  const grad=c=>{
+    const a=c.chart.chartArea;
+    if(!a) return '#06aeb0';
+    const g=c.chart.ctx.createLinearGradient(a.left,0,a.right,0);
+    g.addColorStop(0,'#079fe6'); g.addColorStop(.5,'#06aeb0'); g.addColorStop(1,'#22cf90');
+    return g;
+  };
+  const grid={color:'rgba(148,163,184,.12)'};
+  const tip={backgroundColor:'#0a1a2a',borderColor:'rgba(56,189,248,.45)',borderWidth:1,padding:12,titleColor:'#f8fafc',bodyColor:'#d5e0e8',displayColors:false};
+  const base={responsive:true,maintainAspectRatio:false,animation:REDUCED?false:{duration:520,easing:'easeOutQuart'},plugins:{legend:{display:false},tooltip:tip}};
+  let cfg;
+  if(v.kind==='stack'){
+    cfg={
+      type:'bar',
+      data:{labels:v.labels,datasets:v.sets.map(([label,data,color])=>({label,data,backgroundColor:color,borderRadius:3,barPercentage:.7,categoryPercentage:.9}))},
+      options:{...base,indexAxis:'y',scales:{y:{stacked:true,grid:{display:false},ticks:{color:'#e2ebf3',font:{size:innerWidth<600?11.5:13}}},x:{stacked:true,max:v.max*(innerWidth<600?1.24:1.08),grid,ticks:{maxTicksLimit:5,includeBounds:false}}},plugins:{legend:{display:true,position:'bottom',labels:{usePointStyle:true,boxHeight:8,padding:12}},tooltip:tip}}
+    };
+  } else {
+    const pos=v.kind==='pos';
+    cfg={
+      type:'bar',
+      data:{labels:v.labels,datasets:[{data:pos?v.data.map(d=>[20,d]):v.data,backgroundColor:grad,hoverBackgroundColor:'#4cc3f7',borderRadius:7,borderSkipped:false,barPercentage:.68,categoryPercentage:.9,minBarLength:4}]},
+      options:{...base,indexAxis:'y',interaction:{mode:'index',axis:'y',intersect:false},scales:{y:{grid:{display:false},ticks:{color:'#e2ebf3',font:{size:innerWidth<600?11:12.5}}},x:pos?{reverse:true,min:1,max:20,grid,ticks:{stepSize:1,autoSkip:false,maxRotation:0,callback:t=>({1:'No. 1',5:'5',10:'Page 2 | Page 1',15:'15',20:'20'})[t]||''}}:{max:v.max*(innerWidth<600?1.3:1.08),grid,ticks:{maxTicksLimit:5,includeBounds:false}}},plugins:{legend:{display:false},tooltip:{...tip,callbacks:{label:c=>pos?'Average position '+v.show[c.dataIndex]:v.show[c.dataIndex]+' '+v.unit}}}}
+    };
+  }
+  cfg.plugins=[notes];
+  chart=new Chart(cv,cfg);
+}
+
+setView(0);
+$('#cTitle').textContent=VIEWS[0].title;
+$('#cNote').textContent=VIEWS[0].note;
+
+/* Lazy-draw Chart.js when #results approaches viewport */
+(function initChartObserver(){
+  const panel=$('#panel');
+  if(!panel) return;
+  if(!('IntersectionObserver' in window)){ chartLive=true; drawChart(view); return; }
+  const io=new IntersectionObserver((entries)=>{
+    if(entries[0].isIntersecting){
+      chartLive=true;
+      drawChart(view);
+      syncResultsScroll();
+      io.disconnect();
+    }
+  },{rootMargin:'220px 0px'});
+  io.observe(panel);
+})();
+
+/* ---- Role Typewriter ---- */
+(function(){
+  const el=$('#type');
+  if(!el||REDUCED) return;
+  let r=0, n=ROLES[0].length, dir=-1, first=true;
+  (function step(){
+    let wait=dir>0?52:26;
+    if(dir<0&&n===ROLES[r].length){ wait=first?2800:1900; first=false; }
+    n+=dir;
+    setTimeout(()=>{
+      if(n<0){ r=(r+1)%ROLES.length; n=0; dir=1; }
+      else if(n>ROLES[r].length){ n=ROLES[r].length; dir=-1; }
+      el.textContent=ROLES[r].slice(0,n)||'\u200b';
+      step();
+    },wait);
+  })();
+})();
+
+/* ---- Smooth GPU Hero Parallax (Desktop Only) ---- */
+if(!REDUCED && innerWidth > 760){
+  const heroCopy=$('#heroCopy');
+  let hTick=false;
+  function updateHeroParallax(){
+    hTick=false;
+    if(!heroCopy) return;
+    const vh=Math.max(1,window.innerHeight);
+    const p=clamp(window.scrollY/(vh*0.85));
+    heroCopy.style.transform=`translate3d(0,${(-p*46).toFixed(1)}px,0)`;
+    heroCopy.style.opacity=String((1-p*0.88).toFixed(3));
+  }
+  addEventListener('scroll',()=>{
+    if(!hTick && ROOT.classList.contains('hero-in')){
+      hTick=true;
+      requestAnimationFrame(updateHeroParallax);
+    }
+  },{passive:true});
+}
+
+/* ---- Creative HUD Split-Curtain Loader Sequence (1.5s smooth counter -> Split Exit) ---- */
+function openSite(){
+  if(ROOT.classList.contains('ready')) return;
+  ROOT.classList.add('ready');
+  ROOT.classList.remove('is-loading');
+  titles();
+
+  const loader=$('#loader');
+  if(!loader || REDUCED){
+    loader?.remove();
+    ROOT.classList.add('hero-in');
+    window.dispatchEvent(new Event('site:ready'));
+    return;
+  }
+
+  /* Trigger split-curtain parting animation */
+  loader.classList.add('is-done');
+  if(window.gsap){
+    gsap.fromTo('#heroCopy > *',
+      {y:30,opacity:0},
+      {y:0,opacity:1,duration:.78,stagger:.085,delay:.16,ease:'power3.out',clearProps:'transform,opacity',
+       onStart:()=>{ ROOT.classList.add('hero-in'); }}
+    );
+  } else {
+    ROOT.classList.add('hero-in');
+  }
+  setTimeout(()=>{
+    loader.remove();
+    window.dispatchEvent(new Event('site:ready'));
+  }, 680);
+}
+
+/* Live 00% -> 100% progress counter & status telemetry while loader draws */
+if(REDUCED){
+  openSite();
+} else {
+  const pctEl=$('#ldrPct'), fillEl=$('#ldrFill'), statEl=$('#ldrStat');
+  const states=['CALIBRATING SIGNALS','MAPPING SEARCH GRAPH','READY TO RANK'];
+  const dur=1450, tStart=performance.now();
+  let fontsDone=false;
+  Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,850))]).then(()=>{ fontsDone=true; });
+
+  (function tickLoader(now){
+    if(ROOT.classList.contains('ready')) return;
+    const raw=clamp((now - tStart) / dur);
+    const eased=1 - Math.pow(1 - raw, 3);
+    const val=Math.min(100, Math.round(eased * 100));
+    if(pctEl) pctEl.textContent=String(val).padStart(2,'0')+'%';
+    if(fillEl) fillEl.style.transform=`scaleX(${eased.toFixed(4)})`;
+    if(statEl) statEl.textContent=states[raw < 0.42 ? 0 : raw < 0.85 ? 1 : 2];
+    if(raw < 1){
+      requestAnimationFrame(tickLoader);
+    } else if(fontsDone || now - tStart > 1800){
+      setTimeout(openSite, 120);
+    } else {
+      setTimeout(openSite, 180);
+    }
+  })(tStart);
+  setTimeout(openSite, 2300);
+}
