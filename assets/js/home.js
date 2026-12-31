@@ -30,6 +30,7 @@ function setView(i,force){
     resRailFill.style.transform=`scaleX(${((idx+1)/VIEWS.length).toFixed(3)})`;
   }
   if(chartLive) drawChart(idx);
+  $$('.m-dots i').forEach((d,k)=>d.classList.toggle('on',k===idx));
   /* Keep active tab visible in horizontal pill bar on mobile */
   if(window.innerWidth < 960 && tabs[idx]){
     /* move only the tab strip, never the page */
@@ -129,11 +130,39 @@ const notes = {
   }
 };
 
+/* ---- Phones: the same data as a readable list. Label and value on one line, a full-width bar under it. ---- */
+const PHONE=matchMedia('(max-width:760px)');
+const HEAD=[['191.7K','clicks from Google Search across 12 websites'],['12 of 12','websites average inside Google\u2019s top 20'],['778.8K','impressions in AI search across 8 websites'],['9,954','calls, chats, directions and clicks from 7 profiles'],['240.8K','users across 15 Analytics properties']];
+function phoneChart(i){
+  const v=VIEWS[i], box=$('#mchart'); if(!box) return;
+  const el=(t,c,x)=>{ const n=document.createElement(t); if(c) n.className=c; if(x!=null) n.textContent=x; return n; };
+  const top=el('p','m-head'); top.append(el('b','',HEAD[i][0]),el('span','',HEAD[i][1]));
+  const list=el('ol','m-list'), n=Math.min(6,v.labels.length);
+  const totals=v.kind==='stack'?v.labels.map((_,k)=>v.sets.reduce((s,d)=>s+d[1][k],0)):v.data;
+  const max=Math.max(...totals.slice(0,n));
+  for(let k=0;k<n;k++){
+    const li=el('li'), bar=el('i','m-bar');
+    li.style.setProperty('--n',k);
+    li.append(el('span','',v.labels[k]),el('b','',v.show[k]),bar);
+    const part=(w,c)=>{ const s=el('u'); s.style.width=w.toFixed(2)+'%'; if(c) s.style.background=c; bar.append(s); };
+    if(v.kind==='stack') v.sets.forEach(([,d,c])=>part(d[k]/max*100,c));
+    else part(v.kind==='pos'?(21-v.data[k])/20*100:Math.max(1.5,v.data[k]/max*100));
+    list.append(li);
+  }
+  $('#cNote').textContent=v.note.split(/[.,]/)[0];   /* values already carry their unit */
+  box.replaceChildren(top);
+  if(v.kind==='stack'){ const key=el('p','m-key'); v.sets.forEach(([t,,c])=>{ const s=el('span','',t); s.style.setProperty('--c',c); key.append(s); }); box.append(key); }
+  box.append(list);
+  if(v.kind==='pos') box.append(el('p','m-note','A longer bar means closer to position 1.'));
+}
+PHONE.addEventListener('change',()=>{ if(chartLive) drawChart(view); });
+
 function drawChart(i){
-  if(!window.Chart) return;
+  if(!window.Chart&&!PHONE.matches) return;
   const v=VIEWS[i];
   $('#cTitle').textContent=v.title;
   $('#cNote').textContent=v.note;
+  if(PHONE.matches){ chart?.destroy(); chart=null; phoneChart(i); return; }
   chart?.destroy();
   const cv=$('#chart');
   if(!cv) return;
@@ -167,6 +196,16 @@ function drawChart(i){
   chart=new Chart(cv,cfg);
 }
 
+/* Dots between the arrows, and swipe left or right on the panel */
+{ const ctr=$('.panel-ctrls'), panel=$('#panel');
+  if(ctr&&panel){
+    const dots=document.createElement('span'); dots.className='m-dots'; dots.setAttribute('aria-hidden','true');
+    VIEWS.forEach(()=>dots.append(document.createElement('i'))); ctr.insertBefore(dots,resNext);
+    let x=0,y=0;
+    panel.addEventListener('touchstart',e=>{ x=e.touches[0].clientX; y=e.touches[0].clientY; },{passive:true});
+    panel.addEventListener('touchend',e=>{ if(!PHONE.matches) return; const dx=e.changedTouches[0].clientX-x, dy=e.changedTouches[0].clientY-y; if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6) jumpToView(view+(dx<0?1:-1)); },{passive:true});
+  }
+}
 setView(0);
 $('#cTitle').textContent=VIEWS[0].title;
 $('#cNote').textContent=VIEWS[0].note;
